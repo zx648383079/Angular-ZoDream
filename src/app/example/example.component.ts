@@ -51,6 +51,11 @@ export class ExampleComponent {
                     name: $localize `Buy`,
                     icon: 'icon-shopping-cart',
                     url: './buy'
+                },
+                {
+                    name: $localize `Timeline`,
+                    icon: 'icon-calendar',
+                    url: './time'
                 }
             ]
         },

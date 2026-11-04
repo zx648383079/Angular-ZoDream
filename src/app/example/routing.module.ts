@@ -16,6 +16,7 @@ import { ExampleFormControlComponent } from './control/form-control.component';
 import { ExampleSwiperComponent } from './swiper/swiper.component';
 import { ExampleCommentComponent } from './single-page/comment/comment.component';
 import { ExampleBuyComponent } from './single-page/buy/buy.component';
+import { ExampleTimelineComponent } from './single-page/timeline/timeline.component';
 
 
 const routes: Routes = [
@@ -80,6 +81,10 @@ const routes: Routes = [
                 component: ExampleBuyComponent
             },
             {
+                path: 'time',
+                component: ExampleTimelineComponent
+            },
+            {
                 path: 'home',
                 component: ExampleHomeComponent
             },
@@ -105,5 +110,5 @@ export const ExampleRoutingComponents = [
     ExamplePlayerComponent, ExampleEditorComponent, 
     ExampleFileComponent, ExampleModalComponent, ExampleFormControlComponent, 
     ExampleSwiperComponent, ExampleCommentComponent,
-    ExampleBuyComponent
+    ExampleBuyComponent, ExampleTimelineComponent
 ];

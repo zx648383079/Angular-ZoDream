@@ -1,6 +1,7 @@
+@use '../../../../theme/theme';
 .tag-item {
-    margin: 5px 10px;
-    border-bottom: 1px solid #999;
+    margin: 0.3125rem 0.625rem;
+    border-bottom: 1px solid var(--#{theme.$prefix}border);
 }
 .tag-body {
     word-break: break-all;

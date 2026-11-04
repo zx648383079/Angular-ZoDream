@@ -1,6 +1,7 @@
+@use '../../../../theme/theme';
 .cat-item {
     line-height: 40px;
     .count {
-        color: #bbb;
+        color: var(--#{theme.$prefix}meta-text);
     }
 }
