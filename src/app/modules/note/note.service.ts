@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { IDataOne, IPage } from '../../theme/models/page';
-import { INote } from './model';
+import { INote, INoteTopic } from './model';
 
 @Injectable({
   providedIn: 'root'
@@ -28,6 +28,28 @@ export class NoteService {
 
     public remove(id: any) {
         return this.http.delete<IDataOne<boolean>>('note/home/delete', {
+            params: {id}
+        });
+    }
+
+    public topicList(params: any) {
+        return this.http.get<IPage<INoteTopic>>('note/topic', {
+            params
+        });
+    }
+
+    public topic(id: any) {
+        return this.http.get<INoteTopic>('note/topic', {
+            params: {id}
+        });
+    }
+
+    public topicSave(data: any) {
+        return this.http.post<INoteTopic>('note/topic/save', data);
+    }
+
+    public topicRemove(id: any) {
+        return this.http.delete<IDataOne<boolean>>('note/topic/delete', {
             params: {id}
         });
     }

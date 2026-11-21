@@ -9,7 +9,7 @@ import { MicroService } from '../micro.service';
 
 @Component({
     standalone: false,
-    selector: 'app-topic',
+    selector: 'app-micro-backend-topic',
     templateUrl: './topic.component.html',
     styleUrls: ['./topic.component.scss']
 })

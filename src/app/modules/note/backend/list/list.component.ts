@@ -2,11 +2,9 @@ import { form, required } from '@angular/forms/signals';
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { DialogEvent, DialogService } from '../../../../components/dialog';
-import { IPageQueries } from '../../../../theme/models/page';
 import { SearchService } from '../../../../theme/services';
 import { INote } from '../../model';
 import { NoteService } from '../note.service';
-import { emptyValidate } from '../../../../theme/validators';
 
 @Component({
     standalone: false,
@@ -30,6 +28,7 @@ export class ListComponent {
         page: 1,
         per_page: 20,
         user: 0,
+        topic: 0,
     }));
     public readonly editForm = form(signal({
         id: 0,
@@ -53,7 +52,7 @@ export class ListComponent {
         this.editForm().value.update(v => {
             v.id = item?.id ?? 0;
             v.content = item?.content ?? '';
-            v.is_notice = item?.is_notice ?? 1;
+            v.is_notice = item?.topic_id ?? 1;
             return {...v};
         });
         modal.open(() => {
@@ -78,10 +77,9 @@ export class ListComponent {
         this.tapRefresh();
     }
 
-    public onNoticeToggle(item: INote) {
-        this.service.noteChange(item.id, ['is_notice']).subscribe(res => {
-            item.is_notice = res.is_notice;
-        });
+    public tapTopic(topic: number) {
+        this.queries.topic().value.set(topic);
+        this.tapRefresh();
     }
 
 

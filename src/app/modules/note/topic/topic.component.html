@@ -1,0 +1,41 @@
+@if (isLoading()) {
+    <app-loading-tip [loading]="isLoading()"/>
+} @else {
+    <div class="topic-tool-bar">
+        <div class="tool-header">
+            {{ data()!.title }}
+        </div>
+        @if (data()?.is_editable) {
+            <a class="tool-item" (click)="tapAdd()">
+                <i class="iconfont icon-plus" title="add note"></i>
+            </a>
+            <a class="tool-item">
+                <i class="iconfont" [class]="{'icon-eye': data()!.status > 0, 'icon-eye-slash': data()!.status < 1}"></i>
+            </a>
+            <a class="tool-item" (click)="tapEditTopic()">
+                <i class="iconfont icon-cog"></i>
+            </a>
+            <a class="tool-item" (click)="tapRemoveTopic()">
+                <i class="iconfont icon-close" title="delete topic"></i>
+            </a>
+        }
+    </div>
+
+    @for (item of items(); track $index) {
+        <div class="note-item">
+            <div class="item-body" [innerHTML]="item.html"></div>
+            <div class="item-footer">
+                @if (item.user) {
+                <span>{{ item.user.name }}</span>
+                }
+                <span>{{ item.created_at | ago }}</span>
+            </div>
+            @if (data()?.is_editable) {
+            <div class="item-action">
+                <i class="iconfont icon-close" (click)="tapRemove(item)"></i>
+            </div>
+            }
+        </div>
+    }
+}
+

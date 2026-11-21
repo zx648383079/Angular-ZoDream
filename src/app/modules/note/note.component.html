@@ -23,7 +23,9 @@
                 <div class="note-item">
                     <div class="item-body" [innerHTML]="item.html"></div>
                     <div class="item-footer">
-                        @if (item.user) {
+                        @if (item.topic) {
+                            <a [routerLink]="['topic', item.topic.id]">{{ item.topic.title }}</a>
+                        } @else if (item.user) {
                         <span>{{ item.user.name }}</span>
                         }
                         <span>{{ item.created_at | ago }}</span>

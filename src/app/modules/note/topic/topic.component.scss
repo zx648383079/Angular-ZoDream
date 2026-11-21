@@ -1,0 +1,116 @@
+@use '../../../theme/theme';
+
+
+$shadow: rgba(var(--#{theme.$prefix}mask-rgb), .15);
+
+:host {
+    overflow-y: auto;
+    display: block;
+    height: 90vh;
+    border: 1px solid var(--#{theme.$prefix}border);
+    border-radius: 0.375rem;
+    padding: 4rem .8rem .8rem;
+    box-shadow: 0 0 10px inset #{$shadow};
+    position: relative;
+}
+
+.topic-tool-bar {
+    box-shadow: 3px 3px 4px #{$shadow};
+    position: absolute;
+    line-height: 2.5rem;
+    border-radius: 1.25rem;
+    background-color: var(--#{theme.$prefix}panel);
+    width: 100%;
+    top: .8rem;
+    z-index: 99;
+    display: flex;
+    .tool-header {
+        flex: 1;
+        padding: 0 .8rem;
+    }
+    .tool-item {
+        width: 2.5rem;
+        text-align: center;
+    }
+}
+
+
+.note-item {
+    box-sizing: border-box;
+    padding: 10px;
+    width: 20rem;
+    text-decoration: none;
+    background-color: var(--#{theme.$prefix}panel);
+    display: block;
+    position: absolute;
+    box-shadow: 3px 3px 4px #{$shadow};
+    margin-bottom: 20px;
+    transform-origin: 50% 0;
+    .item-body {
+        padding: 10px;
+        height: auto;
+        font-size: 20px;
+        color: var(--#{theme.$prefix}body-text);
+        box-sizing: border-box;
+        border: 1px solid var(--#{theme.$prefix}border);
+        word-break: break-all;
+    }
+    .item-action {
+        display: none;
+        position: absolute;
+        right: -10px;
+        top: -10px;
+        i {
+            display: flex;
+            justify-content: center;
+            align-items: start;
+            border: 3px solid;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            background-color: var(--#{theme.$prefix}danger-text);
+            color: var(--#{theme.$prefix}danger);
+            text-decoration: none;
+            line-height: 15px;
+        }
+    }
+    .item-footer {
+        color: var(--#{theme.$prefix}meta-text);
+        font-size: 12px;
+        span {
+            &:last-child {
+                float: right;
+            }
+        }
+    }
+    &::before {
+        content: " ";
+        position: absolute;
+        left: calc(50% - 10px);
+        width: 20px;
+        height: 20px;
+        background-color: var(--#{theme.$prefix}panel);
+        top: 0px;
+        display: block;
+        border: 5px solid var(--#{theme.$prefix}border);
+        border-radius: 50%;
+        box-shadow: 2px 2px 3px #{$shadow};
+    }
+    &:hover {
+        box-shadow: 5px 5px 7px #{$shadow};
+        &::before {
+            box-shadow: none;
+        }
+        .item-action {
+            display: block;
+        }
+    }
+}
+
+@media (min-width: 48rem) {
+    .topic-tool-bar {
+        width: 30rem;
+        margin-left: -15rem;
+        left: 50%;
+    }
+}

@@ -2,9 +2,11 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { ListComponent } from './list/list.component';
 import { NoteBackendComponent } from './note-backend.component';
+import { TopicComponent } from './topic/topic.component';
 
 const routes: Routes = [
     { path: 'list', component: ListComponent },
+    { path: 'topic', component: TopicComponent },
     { path: '', component: NoteBackendComponent },
 ];
 
@@ -15,5 +17,5 @@ const routes: Routes = [
 export class NoteRoutingModule { }
 
 export const noteRoutingComponents = [
-    NoteBackendComponent, ListComponent
+    NoteBackendComponent, ListComponent, TopicComponent
 ];

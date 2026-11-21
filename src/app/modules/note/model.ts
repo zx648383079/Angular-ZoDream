@@ -4,11 +4,25 @@ import { IUser } from '../../theme/models/user';
 export interface INote extends IPageEditItem {
     id: number;
     content: string;
+    extra_rule: string;
     user_id: number;
-    is_notice: number;
+    topic_id: number;
+    properties: string;
     status: number;
+    updated_at: number;
     created_at: string;
     user: IUser;
     editable: boolean;
     html?: any;
+    topic?: INoteTopic;
+}
+
+export interface INoteTopic {
+    id: number;
+    title: string;
+    description: string;
+    status: number;
+    is_editable: boolean;
+    data?: INote[];
+    user?: IUser;
 }

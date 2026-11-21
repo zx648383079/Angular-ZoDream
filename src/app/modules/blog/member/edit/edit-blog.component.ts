@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, DestroyRef, ElementRef, OnDestroy, ViewContainerRef, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, OnDestroy, ViewContainerRef, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
 import { Location } from '@angular/common';
 import { IBlog, ICategory, ITag } from '../../model';
 import { BlogService } from '../blog.service';
@@ -11,7 +11,7 @@ import { IItem } from '../../../../theme/models/seo';
 import { FileUploadService, ThemeService } from '../../../../theme/services';
 import { NavigationDisplayMode } from '../../../../theme/models/event';
 import { form, required } from '@angular/forms/signals';
-import { asyncScheduler, Subject, Subscription, throttleTime } from 'rxjs';
+import { asyncScheduler, Subject, throttleTime } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({

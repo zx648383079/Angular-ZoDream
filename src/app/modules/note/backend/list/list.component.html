@@ -30,7 +30,7 @@
                     <th>ID</th>
                     <th>发布者</th>
                     <th>内容</th>
-                    <th>公告</th>
+                    <th>专题</th>
                     <th>发布时间</th>
                     <th>操作</th>
                 </tr>
@@ -47,7 +47,11 @@
                     </td>
                     <td>{{ item.content }}</td>
                     <td>
-                        <app-switch [(value)]="item.is_notice" (valueChange)="onNoticeToggle(item)" />
+                        @if (item.topic) {
+                            <a (click)="tapTopic(item.topic_id)">{{ item.topic.title }}</a>
+                        } @else {
+                            [-]
+                        }
                     </td>
                     <td [title]="item.created_at">{{ item.created_at | ago }}</td>
                     <td>

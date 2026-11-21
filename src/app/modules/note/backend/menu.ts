@@ -12,6 +12,11 @@ export const NoteBackendMenu: INavLink[] = [
                 label: '列',
                 url: './list',
             },
+            {
+                name: '专题列表',
+                label: '专',
+                url: './topic',
+            },
         ],
     },
 ];

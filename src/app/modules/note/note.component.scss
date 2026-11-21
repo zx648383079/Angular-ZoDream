@@ -78,7 +78,7 @@ $shadow: rgba(var(--#{theme.$prefix}mask-rgb),.2);
         i {
             display: flex;
             justify-content: center;
-            align-items: center;
+            align-items: start;
             border: 3px solid;
             border-radius: 50%;
             width: 20px;
