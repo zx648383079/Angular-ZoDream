@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, Renderer2, afterNextRender, effect, inject, input, output, viewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, Renderer2, afterNextRender, effect, inject, input, output, signal, viewChild } from '@angular/core';
 import { ContextMenuComponent } from '../context-menu';
 import { randomInt } from '../../theme/utils';
 import { MindConfirmEvent, MindLinkSource, MindPointSource, MindUpdateEvent } from './model';
@@ -43,8 +43,8 @@ export class MindComponent {
     public readonly confirm = output<MindConfirmEvent>();
     public readonly update = output<MindUpdateEvent>();
 
-    public pointItems: IPointItem[] = [];
-    public pointLink: IPointLink[] = [];
+    public readonly pointItems = signal<IPointItem[]>([]);
+    private pointLink: IPointLink[] = [];
 
     private ctx?: CanvasRenderingContext2D;
     private mouseMoveListeners: {
@@ -97,7 +97,7 @@ export class MindComponent {
     public onMoveStart(start: MouseEvent, i: number) {
         let x = start.clientX;
         let y = start.clientY;
-        const item = this.pointItems[i];
+        const item = this.pointItems()[i];
         this.move(event => {
             item.x += event.clientX - x;
             item.y += event.clientY - y;
@@ -135,11 +135,11 @@ export class MindComponent {
                     x,
                     y,
                 },
-                from: this.pointItems[from].source,
+                from: this.pointItems()[from].source,
                 next: (data, link) => {
                     const formatData = this.format()!(data) as MindPointSource;
                     const formatLink = link ? this.format()!(link) as MindLinkSource : undefined;
-                    this.pointItems.push(this.newPoint(formatData.text, x, y, data, formatData.id));
+                    this.pointItems.update(v => [...v, this.newPoint(formatData.text, x, y, data, formatData.id)]);
                     const to = this.pointItems.length - 1;
                     this.pointLink.push({
                         from,
@@ -172,7 +172,7 @@ export class MindComponent {
             },
             next: data => {
                 const formatData = this.format()!(data) as MindPointSource;
-                this.pointItems.push(this.newPoint(formatData.text, x, y, data, formatData.id));
+                this.pointItems.update(v => [...v, this.newPoint(formatData.text, x, y, data, formatData.id)]);
             }
         });
     }
@@ -219,10 +219,11 @@ export class MindComponent {
         if (!this.canPushLink(from, to, this.pointLink)) {
             return;
         }
+        const items = this.pointItems();
         this.confirm.emit({
             type: 'link',
-            from: this.pointItems[from].source,
-            to: this.pointItems[to].source,
+            from: items[from].source,
+            to: items[to].source,
             next: link => {
                 const formatLink = this.format()!(link) as MindLinkSource;
                 this.pointLink.push({
@@ -238,7 +239,7 @@ export class MindComponent {
     }
 
     private removePoint(i: number) {
-        this.pointItems.splice(i, 1);
+        this.pointItems.update(v => v.filter((_, j) => i !== j));
         for (let i = 0; i < this.pointLink.length; i++) {
             const element = this.pointLink[i];
             if (element.from === i || element.to === i) {
@@ -302,7 +303,7 @@ export class MindComponent {
                 });
             }
         }
-        this.pointItems = items;
+        this.pointItems.set(items);
         this.pointLink = linkItems;
     }
 
@@ -310,7 +311,7 @@ export class MindComponent {
         if (!data || !data.id) {
             return;
         }
-        for (const item of this.pointItems) {
+        for (const item of this.pointItems()) {
             if (data.id === item.id) {
                 return item;
             }
@@ -350,8 +351,8 @@ export class MindComponent {
         ctx.stroke();
     }
     private drawPointLink(ctx: CanvasRenderingContext2D, link: IPointLink) {
-        const from = this.pointItems[link.from];
-        const to = this.pointItems[link.to];
+        const from = this.pointItems()[link.from];
+        const to = this.pointItems()[link.to];
         if (!from || !to) {
             return;
         }

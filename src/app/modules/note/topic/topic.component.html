@@ -5,37 +5,54 @@
         <div class="tool-header">
             {{ data()!.title }}
         </div>
-        @if (data()?.is_editable) {
+        @if (isUpdated()) {
+            <a class="tool-item" (click)="tapSave()">
+                <i class="iconfont icon-check" title="save"></i>
+            </a>
+            <a class="tool-item" (click)="toggleEditing()">
+                <i class="iconfont icon-close" title="toggle edit"></i>
+            </a>
+        } @else if (isEditing()) {
             <a class="tool-item" (click)="tapAdd()">
                 <i class="iconfont icon-plus" title="add note"></i>
             </a>
-            <a class="tool-item">
+            <a class="tool-item" (click)="toggleVisible()">
                 <i class="iconfont" [class]="{'icon-eye': data()!.status > 0, 'icon-eye-slash': data()!.status < 1}"></i>
             </a>
             <a class="tool-item" (click)="tapEditTopic()">
                 <i class="iconfont icon-cog"></i>
             </a>
             <a class="tool-item" (click)="tapRemoveTopic()">
-                <i class="iconfont icon-close" title="delete topic"></i>
+                <i class="iconfont icon-trash" title="delete topic"></i>
+            </a>
+            <a class="tool-item" (click)="toggleEditing()">
+                <i class="iconfont icon-close" title="toggle edit"></i>
+            </a>
+        } @else if (data()?.is_editable) {
+            <a class="tool-item" (click)="toggleEditing()">
+                <i class="iconfont icon-edit" title="toggle edit topic"></i>
             </a>
         }
     </div>
 
-    @for (item of items(); track $index) {
-        <div class="note-item">
-            <div class="item-body" [innerHTML]="item.html"></div>
-            <div class="item-footer">
-                @if (item.user) {
-                <span>{{ item.user.name }}</span>
+    <div class="topic-body">
+        @for (item of items(); track $index; let i = $index) {
+            <div class="note-item" (mousedown)="onMoveStart($event, i)" 
+                [style]="{left: item.styles!.x + 'px', top: item.styles!.y + 'px'}">
+                <div class="item-body" [innerHTML]="item.html"></div>
+                <div class="item-footer">
+                    @if (item.user) {
+                    <span>{{ item.user.name }}</span>
+                    }
+                    <span>{{ item.created_at | ago }}</span>
+                </div>
+                @if (isEditing()) {
+                <div class="item-action">
+                    <i class="iconfont icon-close" (click)="tapRemove(item)"></i>
+                </div>
                 }
-                <span>{{ item.created_at | ago }}</span>
             </div>
-            @if (data()?.is_editable) {
-            <div class="item-action">
-                <i class="iconfont icon-close" (click)="tapRemove(item)"></i>
-            </div>
-            }
-        </div>
-    }
+        }
+    </div>
 }
 

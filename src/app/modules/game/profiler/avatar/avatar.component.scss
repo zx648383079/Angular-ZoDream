@@ -1,4 +1,5 @@
 @use '../../../../theme/theme';
+@use '../../../../../bootstrap/variables';
 
 %innerPanel {
     border-radius: var(--#{theme.$prefix}modal-radius);
@@ -9,7 +10,7 @@
 .avatar-modal {
     --#{theme.$prefix}modal-radius: .75rem;
     position: fixed;
-    z-index: 920;
+    z-index: #{variables.$zindex-modal};
     left: 50%;
     top: 1rem;
     width: 40rem;

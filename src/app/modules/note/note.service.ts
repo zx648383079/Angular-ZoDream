@@ -53,4 +53,8 @@ export class NoteService {
             params: {id}
         });
     }
+
+    public topicBatchSave(data: any) {
+        return this.http.post<IDataOne<boolean>>('note/topic/batch_save', data);
+    }
 }

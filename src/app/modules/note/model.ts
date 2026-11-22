@@ -15,6 +15,11 @@ export interface INote extends IPageEditItem {
     editable: boolean;
     html?: any;
     topic?: INoteTopic;
+
+    styles?: {
+        x: number;
+        y: number;
+    };
 }
 
 export interface INoteTopic {
