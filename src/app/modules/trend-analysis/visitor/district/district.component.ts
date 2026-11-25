@@ -32,14 +32,14 @@ export class DistrictComponent {
         per_page: 20
     }));
     public readonly isLoading = signal(false);
-    public tabItems = TimeTabItems;
-    public tabIndex = '';
-    public typeItems: IItem[] = [
+    public readonly tabItems = TimeTabItems;
+    public readonly tabIndex = signal('');
+    public readonly typeItems: IItem[] = [
         {name: '按省', value: 0},
         {name: '按国家', value: 1},
     ];
-    public options?: EChartsCoreOption;
-    public data?: ITrendAnalysis;
+    public readonly options = signal<EChartsCoreOption|null>(null);
+    public readonly data = signal<ITrendAnalysis|null>(null);
 
     constructor() {
         this.route.queryParams.subscribe(params => {
@@ -57,7 +57,7 @@ export class DistrictComponent {
     }
 
     public tapTab(val: string) {
-        this.tabIndex = val;
+        this.tabIndex.set(val);
         this.tapRefresh();
     }
 
@@ -82,8 +82,8 @@ export class DistrictComponent {
         }
         this.isLoading.set(true);
         const queries: any = {...this.queries().value(), page};
-        if (this.tabIndex != '') {
-            queries.start_at = this.tabIndex;
+        if (this.tabIndex() != '') {
+            queries.start_at = this.tabIndex();
             queries.end_at = '';
         }
         this.service.visitClientList(queries).subscribe({
@@ -102,7 +102,7 @@ export class DistrictComponent {
 
     private formatChart() {
         const items = this.items;
-        this.options = <EChartsCoreOption>{
+        this.options.set(<EChartsCoreOption>{
             // title: {
             //     text: '流量趋势分析',
             //     left: 'center',
@@ -129,12 +129,12 @@ export class DistrictComponent {
                     ]
                 },
             ]
-        };
+        });
     }
 
     public tapSearch(e: Event) {
         e.preventDefault();
-        this.tabIndex = '';
+        this.tabIndex.set('');
         this.tapRefresh();
     }
 

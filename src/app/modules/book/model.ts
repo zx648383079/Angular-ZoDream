@@ -123,6 +123,7 @@ export interface IBookRole {
     avatar: string;
     description: string;
     character: string;
+    properties: string;
     x: number;
     y: number;
     goods_items: {
@@ -136,10 +137,24 @@ export interface IBookRole {
 }
 
 export interface IBookRoleRelation {
-    id?: number;
     role_id: number;
     title: string;
     role_link: number;
+}
+
+export interface IBookEvent {
+    id: number;
+    name: string;
+}
+
+export interface IBookMap {
+    id: number;
+    name: string;
+}
+
+export interface IBookRule {
+    id: number;
+    name: string;
 }
 
 export interface IBookSpiderItem {

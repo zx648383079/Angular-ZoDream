@@ -23,75 +23,75 @@
                     </tr>
                 </thead>
             <tbody>
-                @if (todayData.today) {
+                @if (todayData().today) {
                     <tr>
                         <th>今日</th>
-                        <td>{{ todayData.today.pv | numberFormat }}</td>
-                        <td>{{ todayData.today.uv | numberFormat }}</td>
-                        <td>{{ todayData.today.ip_count | numberFormat }}</td>
-                        <td>{{ todayData.today.jump_count | numberFormat }}</td>
-                        <td>{{ todayData.today.stay_time | hour }}</td>
-                        <td>{{ todayData.today.next_count | numberFormat }}</td>
+                        <td>{{ todayData().today.pv | numberFormat }}</td>
+                        <td>{{ todayData().today.uv | numberFormat }}</td>
+                        <td>{{ todayData().today.ip_count | numberFormat }}</td>
+                        <td>{{ todayData().today.jump_count | numberFormat }}</td>
+                        <td>{{ todayData().today.stay_time | hour }}</td>
+                        <td>{{ todayData().today.next_count | numberFormat }}</td>
                     </tr>
                 }
-                @if (todayData.yesterday) {
+                @if (todayData().yesterday) {
                     <tr>
                         <th>昨日</th>
-                        <td>{{ todayData.yesterday.pv | numberFormat }}</td>
-                        <td>{{ todayData.yesterday.uv | numberFormat }}</td>
-                        <td>{{ todayData.yesterday.ip_count | numberFormat }}</td>
-                        <td>{{ todayData.yesterday.jump_count | numberFormat }}</td>
-                        <td>{{ todayData.yesterday.stay_time | hour }}</td>
-                        <td>{{ todayData.yesterday.next_count | numberFormat }}</td>
+                        <td>{{ todayData().yesterday.pv | numberFormat }}</td>
+                        <td>{{ todayData().yesterday.uv | numberFormat }}</td>
+                        <td>{{ todayData().yesterday.ip_count | numberFormat }}</td>
+                        <td>{{ todayData().yesterday.jump_count | numberFormat }}</td>
+                        <td>{{ todayData().yesterday.stay_time | hour }}</td>
+                        <td>{{ todayData().yesterday.next_count | numberFormat }}</td>
                     </tr>
                 }
-                @if (todayData.expectToday) {
+                @if (todayData().expectToday) {
                     <tr>
                     <th>预计今日</th>
-                    <td>{{ todayData.expectToday.pv | numberFormat }}</td>
-                    <td>{{ todayData.expectToday.uv | numberFormat }}</td>
-                    <td>{{ todayData.expectToday.ip_count | numberFormat }}</td>
-                    <td>{{ todayData.expectToday.jump_count | numberFormat }}</td>
-                    <td>{{ todayData.expectToday.stay_time | hour }}</td>
-                    <td>{{ todayData.expectToday.next_count | numberFormat }}</td>
+                    <td>{{ todayData().expectToday.pv | numberFormat }}</td>
+                    <td>{{ todayData().expectToday.uv | numberFormat }}</td>
+                    <td>{{ todayData().expectToday.ip_count | numberFormat }}</td>
+                    <td>{{ todayData().expectToday.jump_count | numberFormat }}</td>
+                    <td>{{ todayData().expectToday.stay_time | hour }}</td>
+                    <td>{{ todayData().expectToday.next_count | numberFormat }}</td>
                 </tr>
                 }
-                @if (todayData.yesterdayHour) {
-                    <tr [hidden]="!trendToggle" class="table-light">
+                @if (todayData().yesterdayHour) {
+                    <tr [hidden]="!trendToggle()" class="table-light">
                     <th>昨日此时</th>
-                    <td>{{ todayData.yesterdayHour.pv | numberFormat }}</td>
-                    <td>{{ todayData.yesterdayHour.uv | numberFormat }}</td>
-                    <td>{{ todayData.yesterdayHour.ip_count | numberFormat }}</td>
-                    <td>{{ todayData.yesterdayHour.jump_count | numberFormat }}</td>
-                    <td>{{ todayData.yesterdayHour.stay_time | hour }}</td>
-                    <td>{{ todayData.yesterdayHour.next_count | numberFormat }}</td>
+                    <td>{{ todayData().yesterdayHour.pv | numberFormat }}</td>
+                    <td>{{ todayData().yesterdayHour.uv | numberFormat }}</td>
+                    <td>{{ todayData().yesterdayHour.ip_count | numberFormat }}</td>
+                    <td>{{ todayData().yesterdayHour.jump_count | numberFormat }}</td>
+                    <td>{{ todayData().yesterdayHour.stay_time | hour }}</td>
+                    <td>{{ todayData().yesterdayHour.next_count | numberFormat }}</td>
                 </tr>
                 }
-                @if (todayData.dayAvg) {
-                    <tr [hidden]="!trendToggle" class="table-light">
+                @if (todayData().dayAvg) {
+                    <tr [hidden]="!trendToggle()" class="table-light">
                     <th>每日平均</th>
-                    <td>{{ todayData.dayAvg.pv | numberFormat }}</td>
-                    <td>{{ todayData.dayAvg.uv | numberFormat }}</td>
-                    <td>{{ todayData.dayAvg.ip_count | numberFormat }}</td>
-                    <td>{{ todayData.dayAvg.jump_count | numberFormat }}</td>
-                    <td>{{ todayData.dayAvg.stay_time | hour }}</td>
-                    <td>{{ todayData.dayAvg.next_count | numberFormat }}</td>
+                    <td>{{ todayData().dayAvg.pv | numberFormat }}</td>
+                    <td>{{ todayData().dayAvg.uv | numberFormat }}</td>
+                    <td>{{ todayData().dayAvg.ip_count | numberFormat }}</td>
+                    <td>{{ todayData().dayAvg.jump_count | numberFormat }}</td>
+                    <td>{{ todayData().dayAvg.stay_time | hour }}</td>
+                    <td>{{ todayData().dayAvg.next_count | numberFormat }}</td>
                 </tr>
                 }
-                @if (todayData.dayMax) {
-                    <tr [hidden]="!trendToggle" class="table-light">
+                @if (todayData().dayMax) {
+                    <tr [hidden]="!trendToggle()" class="table-light">
                         <th>历史峰值</th>
-                        <td [title]="'峰值日: ' + todayData.dayMax.pv.day ">{{ todayData.dayMax.pv.value | numberFormat }}</td>
-                        <td [title]="'峰值日: ' + todayData.dayMax.uv.day ">{{ todayData.dayMax.uv.value | numberFormat }}</td>
-                        <td [title]="'峰值日: ' + todayData.dayMax.ip_count.day ">{{ todayData.dayMax.ip_count.value | numberFormat }}</td>
-                        <td [title]="'峰值日: ' + todayData.dayMax.jump_count.day ">{{ todayData.dayMax.jump_count.value | numberFormat }}</td>
-                        <td [title]="'峰值日: ' + todayData.dayMax.stay_time.day ">{{ todayData.dayMax.stay.value | hour }}</td>
-                        <td [title]="'峰值日: ' + todayData.dayMax.next_count.day ">{{ todayData.dayMax.next_count.value | numberFormat }}</td>
+                        <td [title]="'峰值日: ' + todayData().dayMax.pv.day ">{{ todayData().dayMax.pv.value | numberFormat }}</td>
+                        <td [title]="'峰值日: ' + todayData().dayMax.uv.day ">{{ todayData().dayMax.uv.value | numberFormat }}</td>
+                        <td [title]="'峰值日: ' + todayData().dayMax.ip_count.day ">{{ todayData().dayMax.ip_count.value | numberFormat }}</td>
+                        <td [title]="'峰值日: ' + todayData().dayMax.jump_count.day ">{{ todayData().dayMax.jump_count.value | numberFormat }}</td>
+                        <td [title]="'峰值日: ' + todayData().dayMax.stay_time.day ">{{ todayData().dayMax.stay.value | hour }}</td>
+                        <td [title]="'峰值日: ' + todayData().dayMax.next_count.day ">{{ todayData().dayMax.next_count.value | numberFormat }}</td>
                     </tr>
                 }
-                <tr [class]="{'table-light': trendToggle}">
+                <tr [class]="{'table-light': trendToggle()}">
                     <td colspan="7" class="align-center">
-                        <i class="iconfont" [class]="{'icon-angle-double-down': !trendToggle, 'icon-angle-double-up': trendToggle}" (click)="trendToggle = !trendToggle"></i>
+                        <i class="iconfont" [class]="{'icon-angle-double-down': !trendToggle(), 'icon-angle-double-up': trendToggle()}" (click)="trendToggle.update(v => !v)"></i>
                     </td>
                 </tr>
             </tbody>
@@ -100,7 +100,7 @@
     </div>
     <div class="tab-bar --with-light">
         @for (item of tabItems; track $index) {
-            <a class="item" [class]="{active: tabIndex == item.value}" (click)="tapTab(item.value)">{{ item.name }}</a>
+            <a class="item" [class]="{active: tabIndex() == item.value}" (click)="tapTab(item.value)">{{ item.name }}</a>
         }
     </div>
 
@@ -111,15 +111,15 @@
                 <div class="panel-body">
                     <div class="flex-between">
                         <div class="tab-bar">
-                            <a class="item" [class]="{active: trendIndex < 1}" (click)="tapTrendIndex(0)">浏览量(PV)</a>
-                            <a class="item" [class]="{active: trendIndex == 1}" (click)="tapTrendIndex(1)">访客数(UV)</a>
+                            <a class="item" [class]="{active: trendIndex() < 1}" (click)="tapTrendIndex(0)">浏览量(PV)</a>
+                            <a class="item" [class]="{active: trendIndex() == 1}" (click)="tapTrendIndex(1)">访客数(UV)</a>
                         </div>
-                        @if (tabIndex == 'today' || tabIndex == 'yesterday') {
+                        @if (tabIndex() == 'today' || tabIndex() == 'yesterday') {
                         <div class="radio-group">
                             <label for="">对比：</label>
-                            <i class="iconfont" [class]="{'icon-check-square-o': trendCompare == 1, 'icon-square-o': trendCompare != 1}" (click)="tapTrendCompare(1)"></i>
+                            <i class="iconfont" [class]="{'icon-check-square-o': trendCompare() == 1, 'icon-square-o': trendCompare() != 1}" (click)="tapTrendCompare(1)"></i>
                             前一日
-                            <i class="iconfont" [class]="{'icon-check-square-o': trendCompare == 2, 'icon-square-o': trendCompare != 2}" (click)="tapTrendCompare(2)"></i>上周同期
+                            <i class="iconfont" [class]="{'icon-check-square-o': trendCompare() == 2, 'icon-square-o': trendCompare() != 2}" (click)="tapTrendCompare(2)"></i>上周同期
                         </div>
                         }
                     </div>
@@ -140,7 +140,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @for (item of wordItems; track $index) {
+                            @for (item of wordItems(); track $index) {
                                 <tr>
                                 <td><span class="text-wrap">{{ item.words }}</span></td>
                                 <td>{{ item.pv | numberFormat }}</td>
@@ -168,7 +168,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @for (item of sourceItems; track $index) {
+                            @for (item of sourceItems(); track $index) {
                                 <tr>
                                 <td><span class="text-wrap">{{ item.host }}</span></td>
                                 <td>{{ item.pv | numberFormat }}</td>
@@ -196,7 +196,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @for (item of enterItems; track $index) {
+                            @for (item of enterItems(); track $index) {
                                 <tr>
                                 <td><span class="text-wrap">{{ item.url }}</span></td>
                                 <td>{{ item.pv | numberFormat }}</td>
@@ -224,7 +224,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @for (item of pageItems; track $index) {
+                            @for (item of pageItems(); track $index) {
                                 <tr>
                                 <td><span class="text-wrap">{{ item.url }}</span></td>
                                 <td>{{ item.pv | numberFormat }}</td>

@@ -20,22 +20,22 @@
                 <div class="btn-group">
                     <button type="submit" class="btn btn-primary">搜索</button>
                     <a class="btn btn-light" title="跳转到指定时间页面" (click)="tapGoto()">GOTO</a>
-                    <a class="btn btn-info" [class]="{active: moreOpen}" (click)="moreOpen = !moreOpen">
+                    <a class="btn btn-info" [class]="{active: moreOpen()}" (click)="moreOpen.update(v => !v)">
                         <i class="iconfont icon-cog"></i>
                     </a>
                 </div>
                 <div class="tab-bar pull-right --with-gray">
                     @for (item of tabItems; track $index) {
-                        <a class="item" [class]="{active: tabIndex == item.value}" (click)="tapTime(item.value)">{{ item.name }}</a>
+                        <a class="item" [class]="{active: tabIndex() == item.value}" (click)="tapTime(item.value)">{{ item.name }}</a>
                     }
                 </div>
             </form>
-            @if (moreOpen) {
+            @if (moreOpen()) {
             <div class="search-more-body">
                 <a class="btn btn-danger" title="重置搜索条件" (click)="tapReset()">重置搜索条件</a>
                 <h3>标记的数据：</h3>
                 <div class="selected-container">
-                    @for (item of markItems; track $index) {
+                    @for (item of markItems(); track $index) {
                         <div class="selected-item">
                             <span class="item-close" (click)="tapUnmark(item.key, item.value)">&times;</span>
                             <div class="item-label">{{ item.value }}</div>

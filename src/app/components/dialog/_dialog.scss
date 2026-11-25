@@ -272,11 +272,21 @@ $shadow: rgba(var(--#{theme.$prefix}mask-rgb), 0.2);
     flex-direction: column;
     transition: all .5s;
     .panel-header {
-        min-height: 3.125rem;
-        .iconfont {
-            float: right;
-            font-size: 1.875rem;
-        }
+        line-height: 3rem;
+        font-weight: 700;
+        padding-left: .5em;
+    }
+    .panel-pin-right,
+    .panel-pin-left {
+        font-weight: 500;
+        font-size: 1.5em;
+        padding: 0 0.625rem;
+    }
+    .panel-pin-right {
+        float: right;
+    }
+    .panel-pin-left {
+        float: left;
     }
     .panel-search-bar {
         display: flex;
@@ -324,6 +334,17 @@ $shadow: rgba(var(--#{theme.$prefix}mask-rgb), 0.2);
     }
     .btn-group {
         padding: 0 .4rem;
+    }
+    .panel-flip-layer {
+        position: absolute;
+        z-index: 88;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--#{theme.$prefix}panel);
     }
 }
 

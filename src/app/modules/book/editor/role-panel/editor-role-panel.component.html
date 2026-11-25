@@ -1,15 +1,15 @@
 @if (visible()) {
 <div class="dialog-panel" animate.enter="panel-opened" animate.leave="panel-closed">
     <div class="panel-header">
-        <i class="iconfont text-left" [class]="{'icon-map-marker': !linkOpen, 'icon-chevron-right': linkOpen}" (click)="toggleLink()"></i>
-        <i class="iconfont icon-close" (click)="close()"></i>
+        <i class="iconfont panel-pin-left" [class]="{'icon-map-marker': !linkOpen(), 'icon-chevron-right': linkOpen()}" (click)="toggleLink()"></i>
+        <i class="iconfont icon-close panel-pin-right" (click)="close()"></i>
     </div>
     <div class="panel-search-bar">
         <input type="text">
         <i class="iconfont icon-search"></i>
     </div>
     <div class="panel-body">
-        @for (item of roleItems; track $index; let i = $index) {
+        @for (item of roleItems(); track $index; let i = $index) {
         <div class="role-item">
             <span>{{ item.name }}
                 @if (item.character) {
@@ -22,15 +22,15 @@
                 <i class="iconfont icon-key" title="技能" (click)="openSubPanel(2, i)"></i>
             </div>
         </div>
-        @if (subOpen == 1) {
-        <div class="panel-sub">
+        @if (subOpen() == 1) {
+        <div class="panel-flip-layer">
             <div class="panel-header">
-                <i class="iconfont icon-chevron-left" (click)="subOpen = 0"></i>
+                <i class="iconfont icon-chevron-left panel-pin-left" (click)="subOpen.set(0)"></i>
                 物品
-                <i class="iconfont icon-plus" title="添加物品" (click)="tapEditGoods(goodsModal)"></i>
+                <i class="iconfont icon-plus panel-pin-right" title="添加物品" (click)="tapEditGoods(goodsModal)"></i>
             </div>
             <div class="panel-body">
-                @for (item of goodsItems; track $index; let i = $index) {
+                @for (item of goodsItems(); track $index; let i = $index) {
                 <div class="role-item">
                     <span>{{ item.name }}x{{ item.amount }}</span>
                     <div class="action">
@@ -41,15 +41,15 @@
                 }
             </div>
         </div>
-        } @else if (subOpen == 2) {
-        <div class="panel-sub">
+        } @else if (subOpen() == 2) {
+        <div class="panel-flip-layer">
             <div class="panel-header">
-                <i class="iconfont icon-chevron-left" (click)="subOpen = 0"></i>
+                <i class="iconfont icon-chevron-left panel-pin-left" (click)="subOpen.set(0)"></i>
                 技能
-                <i class="iconfont icon-plus" title="添加技能" (click)="tapEditSkill(skillModal)"></i>
+                <i class="iconfont icon-plus panel-pin-right" title="添加技能" (click)="tapEditSkill(skillModal)"></i>
             </div>
             <div class="panel-body">
-                @for (item of skillItems; track $index; let i = $index) {
+                @for (item of skillItems(); track $index; let i = $index) {
                 <div class="role-item">
                     <span>{{ item.name }}
                         @if (item.level) {
@@ -71,8 +71,8 @@
 </div>
 }
 
-<div class="dialog-link" [hidden]="!linkOpen">
-    <app-mind [readonly]="false" [format]="mindFormat" [items]="roleItems" [linkItems]="linkItems" (confirm)="onMindConfirm($event, roleModal)" (update)="onMindUpdate($event)" />
+<div class="dialog-link" [hidden]="!linkOpen()">
+    <app-mind [readonly]="false" [format]="mindFormat" [items]="roleItems()" [linkItems]="linkItems()" (confirm)="onMindConfirm($event, roleModal)" (update)="onMindUpdate($event)" />
 </div>
 
 <app-dialog-box #roleModal [scrollable]="false">

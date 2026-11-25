@@ -1,4 +1,5 @@
 import { Component, input, signal } from '@angular/core';
+import { IBookMap } from '../../model';
 
 @Component({
     standalone: false,
@@ -10,6 +11,7 @@ export class EditorMapPanelComponent {
 
     public readonly visible = signal(false);
     public readonly targetId = input(0);
+    public readonly items = signal<IBookMap[]>([]);
 
     public open() {
         this.visible.set(true);

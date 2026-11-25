@@ -31,9 +31,9 @@ export class BroswerComponent {
         per_page: 20
     }));
     public readonly isLoading = signal(false);
-    public tabItems = TimeTabItems;
-    public tabIndex = '';
-    public typeItems: IItem[] = [
+    public readonly tabItems = TimeTabItems;
+    public readonly tabIndex = signal('');
+    public readonly typeItems: IItem[] = [
         {name: '浏览器', value: 0},
         {name: '网络设备类型', value: 1},
         {name: '屏幕分辨率', value: 2},
@@ -43,8 +43,8 @@ export class BroswerComponent {
         {name: '是否支持Cookie', value: 6},
         {name: '网络提供商', value: 7},
     ];
-    public options?: EChartsCoreOption;
-    public data?: ITrendAnalysis;
+    public readonly options = signal<EChartsCoreOption|null>(null);
+    public readonly data = signal<ITrendAnalysis|null>(null);
 
     constructor() {
         this.route.queryParams.subscribe(params => {
@@ -58,7 +58,7 @@ export class BroswerComponent {
     }
 
     public tapTab(val: string) {
-        this.tabIndex = val;
+        this.tabIndex.set(val);
         this.tapRefresh();
     }
 
@@ -83,8 +83,8 @@ export class BroswerComponent {
         }
         this.isLoading.set(true);
         const queries: any = {...this.queries().value(), page};
-        if (this.tabIndex != '') {
-            queries.start_at = this.tabIndex;
+        if (this.tabIndex() != '') {
+            queries.start_at = this.tabIndex();
             queries.end_at = '';
         }
         this.service.visitClientList(queries).subscribe({
@@ -103,7 +103,7 @@ export class BroswerComponent {
 
     private formatChart() {
         const items = this.items();
-        this.options = <EChartsCoreOption>{
+        this.options.set(<EChartsCoreOption>{
             // title: {
             //     text: '流量趋势分析',
             //     left: 'center',
@@ -138,12 +138,12 @@ export class BroswerComponent {
                     data: items.map(item => item.last),
                 }
             ]
-        };
+        });
     }
 
     public tapSearch(e: Event) {
         e.preventDefault();
-        this.tabIndex = '';
+        this.tabIndex.set('');
         this.tapRefresh();
     }
 

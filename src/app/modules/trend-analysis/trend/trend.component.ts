@@ -38,9 +38,9 @@ export class TrendComponent {
         goto: ''
     }));
     public tabItems = TimeTabItems;
-    public tabIndex = -1;
-    public moreOpen = false;
-    public markItems: IAnalysisMark[] = [];
+    public readonly tabIndex = signal(-1);
+    public readonly moreOpen = signal(false);
+    public readonly markItems = signal<IAnalysisMark[]>([]);
 
     constructor() {
         this.route.queryParams.subscribe(params => {
@@ -83,7 +83,7 @@ export class TrendComponent {
     }
 
     public tapTime(val: number) {
-        this.tabIndex = val;
+        this.tabIndex.set(val);
         const range = getTimeRange(val, 0);
         this.queries().value.update(v => {
             v.start_at = range[0];
@@ -94,7 +94,7 @@ export class TrendComponent {
     }
 
     public isMark(key: string, value: string): boolean {
-        for (const item of this.markItems) {
+        for (const item of this.markItems()) {
             if (this.isEqual(item, key, value)) {
                 return true;
             }
@@ -107,14 +107,14 @@ export class TrendComponent {
     }
 
     public tapUnmark(key: string, value: string) {
-        this.markItems = this.markItems.filter(item => !this.isEqual(item, key, value));
+        this.markItems.update(v => v.filter(item => !this.isEqual(item, key, value)));
     }
 
     public tapMark(key: string, value: string) {
-        this.markItems.push({
+        this.markItems.update(v => [...v, {
             key,
             value
-        });
+        }]);
     }
 
     public toggleOpen(item: IPageAccessLog) {
@@ -174,7 +174,7 @@ export class TrendComponent {
 
     public tapSearch(e: Event) {
         e.preventDefault();
-        this.tabIndex = -1;
+        this.tabIndex.set(-1);
         this.tapRefresh();
     }
 

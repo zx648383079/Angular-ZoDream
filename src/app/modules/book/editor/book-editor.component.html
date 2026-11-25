@@ -55,6 +55,10 @@
                             <i class="iconfont icon-chain"></i>
                             <span class="item-label">设定</span>
                         </a>
+                        <a class="tool-item" title="事件" (click)="eventPanel.open()">
+                            <i class="iconfont icon-calendar"></i>
+                            <span class="item-label">事件</span>
+                        </a>
                         <a class="tool-item" title="地图" (click)="mapPanel.open()">
                             <i class="iconfont icon-map-marker"></i>
                             <span class="item-label">地图</span>
@@ -123,6 +127,7 @@
 <app-editor-role-panel #rolePanel [targetId]="book() ? book()!.id : 0" />
 <app-editor-preferences-panel #preferencePanel [targetId]="book() ? book()!.id : 0" />
 <app-editor-map-panel #mapPanel [targetId]="book() ? book()!.id : 0" />
+<app-editor-event-panel #eventPanel [targetId]="book() ? book()!.id : 0" />
 
 <app-dialog-box #publishModal title="发布章节">
     @if (data()) {

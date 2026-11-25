@@ -65,7 +65,7 @@
 @if (panelOpen()) {
 <div class="dialog-panel" animate.enter="panel-opened" animate.leave="panel-closed">
     <div class="panel-header">
-        <i class="iconfont icon-close" (click)="panelOpen.set(false)"></i>
+        <i class="iconfont icon-close panel-pin-right" (click)="panelOpen.set(false)"></i>
     </div>
     <div class="panel-search-bar">
         <input type="text" [formField]="userForm.keywords">

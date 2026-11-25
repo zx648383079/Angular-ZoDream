@@ -1,7 +1,7 @@
 @if (visible()) {
 <div class="dialog-panel" animate.enter="panel-opened" animate.leave="panel-closed">
     <div class="panel-header">
-        <i class="iconfont icon-close" (click)="close()"></i>
+        <i class="iconfont icon-close panel-pin-right" (click)="close()"></i>
     </div>
     <div class="panel-search-bar">
         <input type="text">
@@ -11,18 +11,21 @@
     <div class="panel-body">
         @for (item of items(); track $index) {
             <div class="role-item">
-            <span>{{ item.name }}</span>
-        </div>
+                <span>{{ item.name }}</span>
+            </div>
         }
         @if (subOpen()) {
-        <div class="panel-sub">
+        <div class="panel-flip-layer">
             <div class="panel-header">
-                <i class="iconfont icon-chevron-left" (click)="subOpen.set(false)"></i>
+                <i class="iconfont icon-chevron-left panel-pin-left" (click)="subOpen.set(false)"></i>
                 设定
+                <app-action-button class="panel-pin-right" [disabled]="editForm().invalid()" (tapped)="tapSubmit($event)">
+                    <i class="iconfont icon-check"></i>
+                </app-action-button>
             </div>
             <div class="panel-body">
-                <input type="text" class="form-control">
-                <textarea class="form-control"></textarea>
+                <input type="text" class="form-control" [formField]="editForm.name" placeholder="标题">
+                <textarea class="form-control" [formField]="editForm.content" placeholder="内容"></textarea>
             </div>
         </div>
         }

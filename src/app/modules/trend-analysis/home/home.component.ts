@@ -13,41 +13,41 @@ export class HomeComponent {
     private readonly service = inject(TrendService);
 
 
-    public trendToggle = false;
-    public todayData: any = {};
+    public readonly trendToggle = signal(false);
+    public readonly todayData = signal<any>({});
     public readonly options = signal<EChartsCoreOption|null>(null);
-    public wordItems: any[] = [];
-    public sourceItems: any[] = [];
-    public enterItems: any[] = [];
-    public pageItems: any[] = [];
-    public tabItems = TimeTabItems;
-    public tabIndex = 'today';
-    public trendData?: {
+    public readonly wordItems = signal<any[]>([]);
+    public readonly sourceItems = signal<any[]>([]);
+    public readonly enterItems = signal<any[]>([]);
+    public readonly pageItems = signal<any[]>([]);
+    public readonly tabItems = TimeTabItems;
+    public readonly tabIndex = signal('today');
+    public readonly trendData = signal<{
         items: ITrendStatistics[];
         compare_items: ITrendStatistics[];
-    };
-    public trendIndex = 0; 
-    public trendCompare = 0;
+    }|null>(null);
+    public readonly trendIndex = signal(0); 
+    public readonly trendCompare = signal(0);
 
     constructor() {
         this.service.batch({
             today: {}
         }).subscribe(res => {
-            this.todayData = res.today;
+            this.todayData.set(res.today);
         });
         this.loadTrend();
     }
 
     public tapTrendIndex(val: number) {
-        if (val === this.trendIndex) {
+        if (val === this.trendIndex()) {
             return;
         }
-        this.trendIndex = val;
+        this.trendIndex.set(val);
         this.refreshTrendChart();
     }
 
     public tapTrendCompare(val: number) {
-        this.trendCompare = val === this.trendCompare ? 0 : val;
+        this.trendCompare.set(val === this.trendCompare() ? 0 : val);
         this.loadTrend();
     }
 
@@ -56,8 +56,9 @@ export class HomeComponent {
             this.options.set(null);
             return;
         }
-        const data = this.trendData;
-        const firstName = this.tabItems.filter(i => i.value == this.tabIndex)[0].name;
+        const data = this.trendData()!;
+        const next = this.tabItems.filter(i => i.value == this.tabIndex());
+        const firstName = next.length > 0 ? next[0].name : '';
         const option = <EChartsCoreOption>{
             tooltip: {
                 trigger: 'axis'
@@ -80,20 +81,20 @@ export class HomeComponent {
                     type: 'line',
                     animation: false,
                     data: data.items.map(item => {
-                        return this.trendIndex < 1 ? item.pv : item.uv;
+                        return this.trendIndex() < 1 ? item.pv : item.uv;
                     }),
                 },
             ]
         };
-        if (this.trendCompare > 0) {
-            const nextName = this.trendCompare == 1 ? '前一天' : '上周同期';
+        if (this.trendCompare() > 0) {
+            const nextName = this.trendCompare() == 1 ? '前一天' : '上周同期';
             (option['legend'] as any).data.push(nextName);
             (option['series'] as any).push({
                 name: nextName,
                 type: 'line',
                 animation: false,
                 data: data.compare_items.map(item => {
-                    return this.trendIndex < 1 ? item.pv : item.uv;
+                    return this.trendIndex() < 1 ? item.pv : item.uv;
                 }),
             });
         }
@@ -102,19 +103,19 @@ export class HomeComponent {
 
 
     public tapTab(val: string) {
-        if (val === this.tabIndex) {
+        if (val === this.tabIndex()) {
             return;
         }
         if (val !== 'today' && val !== 'yesterday') {
-            this.trendCompare = 0;
+            this.trendCompare.set(0);
         }
-        this.tabIndex = val;
+        this.tabIndex.set(val);
         this.loadTrend();
     }
 
     private loadTrend() {
-        this.service.trendStatistics(this.tabIndex, this.trendCompare).subscribe(res => {
-            this.trendData = res;
+        this.service.trendStatistics(this.tabIndex(), this.trendCompare()).subscribe(res => {
+            this.trendData.set(res);
             this.refreshTrendChart();
         });
     }
@@ -122,38 +123,38 @@ export class HomeComponent {
     public loadWord() {
         this.service.sourceList({
             type: 'keywords',
-            start_at: this.tabIndex,
+            start_at: this.tabIndex(),
             per_page: 10
         }).subscribe(res => {
-            this.wordItems = res.data;
+            this.wordItems.set(res.data);
         });
     }
 
     public loadSource() {
         this.service.sourceList({
             type: 'link',
-            start_at: this.tabIndex,
+            start_at: this.tabIndex(),
             per_page: 10
         }).subscribe(res => {
-            this.sourceItems = res.data;
+            this.sourceItems.set(res.data);
         });
     }
 
     public loadEnter() {
         this.service.visitEnterList({
-            start_at: this.tabIndex,
+            start_at: this.tabIndex(),
             per_page: 10
         }).subscribe(res => {
-            this.enterItems = res.data;
+            this.enterItems.set(res.data);
         });
     }
 
     public loadPage() {
         this.service.visitList({
-            start_at: this.tabIndex,
+            start_at: this.tabIndex(),
             per_page: 10
         }).subscribe(res => {
-            this.pageItems = res.data;
+            this.pageItems.set(res.data);
         });
     }
 }

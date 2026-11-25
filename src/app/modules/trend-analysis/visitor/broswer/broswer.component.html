@@ -16,7 +16,7 @@
                 <button type="submit" class="btn btn-primary">搜索</button>
                 <div class="tab-bar pull-right --with-gray">
                     @for (item of tabItems; track $index) {
-                        <a class="item" [class]="{active: tabIndex == item.value}" (click)="tapTab(item.value)">{{ item.name }}</a>
+                        <a class="item" [class]="{active: tabIndex() == item.value}" (click)="tapTab(item.value)">{{ item.name }}</a>
                     }
                 </div>
             </form>
@@ -29,32 +29,32 @@
                 <a class="item" [class]="{active: queries.type == item.value}" (click)="tapType(item.value)">{{ item.name }}</a>
             }
         </div>
-        @if (data) {
+        @if (data()) {
             <div class="counter-bar">
             <div class="item">
                 <div class="item-label">浏览量(PV)</div>
-                <div class="item-count">{{ data.pv | numberFormat }}</div>
+                <div class="item-count">{{ data()!.pv | numberFormat }}</div>
             </div>
             <div class="item">
                 <div class="item-label">访客数(UV)</div>
-                <div class="item-count">{{ data.uv | numberFormat }}</div>
+                <div class="item-count">{{ data()!.uv | numberFormat }}</div>
             </div>
             <div class="item">
                 <div class="item-label">IP数</div>
-                <div class="item-count">{{ data.ip_count | numberFormat }}</div>
+                <div class="item-count">{{ data()!.ip_count | numberFormat }}</div>
             </div>
             <div class="item">
                 <div class="item-label">跳出率</div>
-                <div class="item-count">{{ data.jump_scale }}</div>
+                <div class="item-count">{{ data()!.jump_scale }}</div>
             </div>
             <div class="item">
                 <div class="item-label">平均访问时长</div>
-                <div class="item-count">{{ data.stay_time | hour }}</div>
+                <div class="item-count">{{ data()!.stay_time | hour }}</div>
             </div>
         </div>
         }
         
-         <div appChart [options]="options" class="chart-lg"></div>
+         <div appChart [options]="options()" class="chart-lg"></div>
 
           <table class="table table-hover">
             <thead class="table-light">

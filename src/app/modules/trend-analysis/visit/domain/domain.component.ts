@@ -30,8 +30,8 @@ export class DomainComponent {
         page: 1,
         per_page: 20
     }));
-    public tabItems = TimeTabItems;
-    public tabIndex = '';
+    public readonly tabItems = TimeTabItems;
+    public readonly tabIndex = signal('');
 
     constructor() {
         this.route.queryParams.subscribe(params => {
@@ -41,7 +41,7 @@ export class DomainComponent {
     }
 
     public tapTab(val: string) {
-        this.tabIndex = val;
+        this.tabIndex.set(val);
         this.tapRefresh();
     }
 
@@ -66,8 +66,8 @@ export class DomainComponent {
         }
         this.isLoading.set(true);
         const queries: any = {...this.queries().value(), page};
-        if (this.tabIndex != '') {
-            queries.start_at = this.tabIndex;
+        if (this.tabIndex() != '') {
+            queries.start_at = this.tabIndex();
             queries.end_at = '';
         }
         this.service.visitDomainList(queries).subscribe({
@@ -89,7 +89,7 @@ export class DomainComponent {
 
     public tapSearch(e: Event) {
         e.preventDefault();
-        this.tabIndex = '';
+        this.tabIndex.set('');
         this.tapRefresh();
     }
 
