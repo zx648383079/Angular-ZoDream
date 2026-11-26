@@ -25,6 +25,9 @@
             <i class="iconfont icon-music"></i>
             <input type="file" name="file" [id]="'editor-audio' + uploadKey" (change)="uploadAudio($event)" accept="audio/*" [disabled]="disabled()" multiple/>
         </label>
+        <div class="tool-item" i18n-title title="Insert Coupon" (click)="tapTool('coupon')">
+            <i class="iconfont icon-mail"></i>
+        </div>
         <div class="tool-item" i18n-title title="Insert Vote" (click)="tapTool('vote')">
             <i class="iconfont icon-bar-chart"></i>
         </div>
@@ -69,30 +72,50 @@
         }
         @case (3) {
             <div class="form-group">
-            <label for="link" i18n>Link</label>
-            <input type="text" class="form-control" [value]="dialogData().link" (input)="onDialogChange($event.target.value, 'link')" id="link" i18n-placeholder placeholder="Example:https://zodream.cn">
-          </div>
-          <div class="form-group">
-            <label for="content" i18n>Title</label>
-            <input type="text" class="form-control" [value]="dialogData().content" (input)="onDialogChange($event.target.value, 'content')" id="content" i18n-placeholder placeholder="Example:zodream">
-          </div>
-          <div class="form-group">
-            <label for="content" i18n>Switch to card</label>
-            <app-switch [value]="dialogData().card" (valueChange)="onDialogChange($event, 'card')"/>
-          </div>
+                <label for="link" i18n>Link</label>
+                <input type="text" class="form-control" [value]="dialogData().link" (input)="onDialogChange($event.target.value, 'link')" id="link" i18n-placeholder placeholder="Example:https://zodream.cn">
+            </div>
+            <div class="form-group">
+                <label for="content" i18n>Title</label>
+                <input type="text" class="form-control" [value]="dialogData().content" (input)="onDialogChange($event.target.value, 'content')" id="content" i18n-placeholder placeholder="Example:zodream">
+            </div>
+            <div class="form-group">
+                <label for="content" i18n>Switch to card</label>
+                <app-switch [value]="dialogData().card" (valueChange)="onDialogChange($event, 'card')"/>
+            </div>
         }
         @case (4) {
-        <div class="form-group">
-            <label for="content" i18n>Description</label>
-            <textarea class="form-control" [value]="dialogData().content" (input)="onDialogChange($event, 'content')" id="content" rows="3"></textarea>
-        </div>
-        @for (item of dialogData().items; track $index; let i = $index) {
-        <div class="vote-item">
-            <input type="text" class="form-control" [value]="item.content" (input)="onDialogChange($event.target.value, i)" id="content" i18n-placeholder placeholder="Content of options">
-            <i class="iconfont icon-close" (click)="tapRemoveItem(i)"></i>
-        </div>
+            <div class="form-group">
+                <label for="content" i18n>Description</label>
+                <textarea class="form-control" [value]="dialogData().content" (input)="onDialogChange($event, 'content')" id="content" rows="3"></textarea>
+            </div>
+            @for (item of dialogData().items; track $index; let i = $index) {
+                <div class="vote-item">
+                    <input type="text" class="form-control" [value]="item.content" (input)="onDialogChange($event.target.value, i)" id="content" i18n-placeholder placeholder="Content of options">
+                    <i class="iconfont icon-close" (click)="tapRemoveItem(i)"></i>
+                </div>
+            }
+            <i class="iconfont icon-plus" (click)="tapAddItem()"></i>
         }
-        <i class="iconfont icon-plus" (click)="tapAddItem()"></i>
+        @case (5) {
+            <div class="form-group">
+                <label for="link" i18n>Coupon Code</label>
+                <input type="text" class="form-control" [value]="dialogData().content" 
+                    (input)="onDialogChange($event.target.value, 'content')" id="link" 
+                    i18n-placeholder placeholder="Coupon Code">
+            </div>
+            <div class="form-group">
+                <label for="amount" i18n>Amount</label>
+                <input type="number" class="form-control" [value]="dialogData().amount" 
+                    (input)="onDialogChange($event.target.value, 'amount')" id="amount" 
+                    i18n-placeholder placeholder="Coupon Amount">
+            </div>
+            <div class="form-group">
+                <label for="expire" i18n>Expire At</label>
+                <input type="date" class="form-control" [value]="dialogData().expire" 
+                    (input)="onDialogChange($event.target.value, 'expire')" id="expire" 
+                    i18n-placeholder placeholder="Coupon Expire At">
+            </div>
         }
     }
 </app-dialog-box>

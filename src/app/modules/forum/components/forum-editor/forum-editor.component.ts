@@ -35,6 +35,8 @@ export class ForumEditorComponent implements FormValueControl<string> {
         card: 0,
         link: '',
         content: '',
+        amount: 0,
+        expire: '',
         items: [{content: ''}]
     });
     public readonly uploadKey = this.uploadService.uniqueId();
@@ -121,6 +123,14 @@ export class ForumEditorComponent implements FormValueControl<string> {
                     this.insert('<a href="' + data.link +'"' + card + '>' + data.content +'</a>');
                 }, data => {
                     return data.link.length > 0 && data.content.length > 0;
+                });
+            case 'coupon':
+                return this.openDialog({
+                    title: $localize `Insert Coupon`, 
+                    mode: 5, content: '', amount: -1, expire: ''}, data => {
+                    this.insert('<coupon amount="' + data.amount +'" expire="' + data.expire +'">' + data.content +'</coupon>');
+                }, data => {
+                    return data.content.length > 0;
                 });
             case 'vote':
                 return this.openDialog({title: $localize `Insert Vote`, mode: 4, content: '', items: [{content: ''}, {content: ''},]}, data => {

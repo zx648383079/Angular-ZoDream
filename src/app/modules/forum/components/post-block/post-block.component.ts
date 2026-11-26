@@ -15,7 +15,7 @@ export class PostBlockComponent {
     public readonly value = input<any>();
     public readonly readable = input(true);
     public readonly tapped = output<IBlockItem>();
-
+    public readonly isCopied = signal(false);
     public readonly blcokItems = signal<IBlockItem[]>([]);
 
     constructor() {
@@ -75,6 +75,17 @@ export class PostBlockComponent {
 
     public tapBlock(item: IBlockItem) {
         this.tapped.emit(item);
+    }
+
+    public tapCopy(text: string) {
+        navigator.clipboard.writeText(text).then(
+            () => {
+                this.isCopied.set(true);
+            },
+            () => {
+                this.isCopied.set(false);
+            }
+        );
     }
 
     public renderRule(content: string, rules: IExtraRule[]): IBlockItem[] {

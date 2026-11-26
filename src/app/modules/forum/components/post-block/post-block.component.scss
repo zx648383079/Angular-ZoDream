@@ -1,24 +1,24 @@
-
+@use '../../../../theme/theme';
 .hide-locked-node,
 .hide-open-node {
     overflow: hidden;
     margin: 10px 0;
     padding: 8px 8px 8px 24px;
-    border: 1px dashed #FF9A9A;
-    background: #FBF1E1;
+    border: 1px dashed var(--#{theme.$prefix}danger);
+    background-color: var(--#{theme.$prefix}tertiary);
     zoom: 1;
 }
 .hide-locked-node {
     font-size: 12px;
     a {
-        color: #007bff;
+        color: var(--#{theme.$prefix}link-text);
     }
 }
 .hide-open-node {
     background-color: transparent;
     >.node-tip {
         margin-bottom: 10px;
-        color: #F66;
+        color: var(--#{theme.$prefix}danger);
         font-size: 12px;
         text-align: center;       
     }
@@ -27,17 +27,48 @@
     margin: 10px 0;
     padding: 8px 8px 8px 24px;
     line-height: 30px;
-    color: #aaa;
+    color: var(--#{theme.$prefix}meta-text);
     p {
         &:first-child {
-            color: #333;
+            color: var(--#{theme.$prefix}body-text);
             font-weight: 500;
         }
     }
     a {
         text-decoration: underline;
         cursor: pointer;
-        color: #007bff;
+        color: var(--#{theme.$prefix}link-text);
+    }
+}
+.coupon-open-node {
+    --#{theme.$prefix}node-border: var(--#{theme.$prefix}danger);
+    line-height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: .4rem;
+    .node-body {
+        border: 1px dashed var(--#{theme.$prefix}node-border);
+        background-color: var(--#{theme.$prefix}tertiary);
+        padding: 0 .4rem;
+        border-radius: .25rem 0 0 .25rem;
+        text-align: center;
+    }
+    .copy-icon {
+        display: inline-block;
+        padding: 0 .4rem;
+        line-height: 2rem;
+        background-color: var(--#{theme.$prefix}primary);
+        color: var(--#{theme.$prefix}primary-text);
+        user-select: none;
+        cursor: pointer;
+        border-radius: 0 .25rem .25rem 0;
+    }
+    &.--with-expire {
+        --#{theme.$prefix}node-border: var(--#{theme.$prefix}border);
+        .node-body {
+            text-decoration: line-through;
+        }
     }
 }
 .vote-box {
@@ -65,7 +96,7 @@
     }
     .vote-footer {
         p {
-            color: #ccc;
+            color: var(--#{theme.$prefix}meta-text);
             font-size: 12px;
         }
     }
@@ -84,7 +115,7 @@
     color: inherit;
     cursor: pointer;
     .link-body {
-        background-color: #f6f6f6;
+        background-color:  var(--#{theme.$prefix}body);
         display: flex;
         justify-content: space-between;
         padding: 12px;
@@ -99,21 +130,21 @@
         font-size: 16px;
         font-weight: 500;
         line-height: 1.25;
-        color: #121212;
+        color: var(--#{theme.$prefix}body-text);
     }
     .link-meta {
         display: flex;
         margin-top: 4px;
         font-size: 14px;
         line-height: 20px;
-        color: #999;
+        color: var(--#{theme.$prefix}meta-text);
         white-space: nowrap;
     }
     .link-logo {
         display: flex;
         justify-content: center;
-        background-color: #ebebeb;
-        color: #d3d3d3;
+        background-color: var(--#{theme.$prefix}surface-child);
+        color: var(--#{theme.$prefix}surface-text);
         object-fit: cover;
         border-radius: inherit;
         img {
@@ -126,28 +157,28 @@
 
 
 .quote {
-    background-color: #F9F9F9;
+    background-color: var(--#{theme.$prefix}secondary);
     margin: 10px 0;
     padding: 10px 35px;
     zoom: 1;
-    color: #666;
+    color: var(--#{theme.$prefix}secondary-text);
     position: relative;
     overflow: hidden;
+    &::before,
+    &::after {
+        position: absolute;
+        color: var(--#{theme.$prefix}border);
+        font-size: 5rem;
+    }
     &::before {
         content: "“";
-        position: absolute;
-        font-size: 80px;
         left: -1px;
         top: -12px;
-        color: #ccc;
     }
     &::after {
         content: "”";
-        position: absolute;
-        font-size: 80px;
         right: -1px;
         bottom: -53px;
-        color: #ccc;
     }
 }
 

@@ -27,6 +27,7 @@ export class EditorPreferencesPanelComponent {
         per_page: 20,
     }));
     public readonly editForm = form(signal({
+        id: 0,
         name: '',
         content: ''
     }), schemaPath => {
@@ -50,8 +51,29 @@ export class EditorPreferencesPanelComponent {
 
     public tapAdd() {
         this.editForm().value.set({
+            id: 0,
             name: '',
             content: ''
+        });
+        this.subOpen.set(true);
+    }
+
+    public tapCopy(item: IBookRule) {
+        navigator.clipboard.writeText(item.content).then(
+            () => {
+                this.toastrService.success($localize `Copy successfully`);
+            },
+            () => {
+                this.toastrService.warning($localize `Copy failed`);
+            }
+        )
+    }
+
+    public tapEdit(item: IBookRule) {
+        this.editForm().value.set({
+            id: item.id,
+            name: item.name,
+            content: item.content
         });
         this.subOpen.set(true);
     }

@@ -12,8 +12,8 @@
         @for (item of roleItems(); track $index; let i = $index) {
         <div class="role-item">
             <span>{{ item.name }}
-                @if (item.character) {
-                    ({{ item.character }})
+                @if (item.keywords) {
+                    ({{ item.keywords }})
                 }
             </span>
             <div class="action">
@@ -99,7 +99,7 @@
             <div class="input-group-control">
                 <label for="">角色身份</label>
                 <div>
-                    <input type="text" class="form-control" [formField]="roleForm.character" placeholder="主角/配角">
+                    <input type="text" class="form-control" [formField]="roleForm.keywords" placeholder="主角/配角">
                 </div>
             </div>
         }
@@ -111,37 +111,37 @@
             </div>
         </div>
     </div>
-    </app-dialog-box>
+</app-dialog-box>
     
-    <app-dialog-box #goodsModal [scrollable]="false">
-        <div class="form-table-control">
-            <div class="input-group-control">
-                <label for="">物品</label>
-                <div>
-                    <input type="text" class="form-control" [formField]="goodsForm.name">
-                </div>
-            </div>
-            <div class="input-group-control">
-                <label for="">物品数量</label>
-                <div>
-                    <input type="number" class="form-control" [formField]="goodsForm.amount">
-                </div>
+<app-dialog-box #goodsModal [scrollable]="false">
+    <div class="form-table-control">
+        <div class="input-group-control">
+            <label for="">物品</label>
+            <div>
+                <input type="text" class="form-control" [formField]="goodsForm.name">
             </div>
         </div>
-    </app-dialog-box>
-    <app-dialog-box #skillModal [scrollable]="false">
-        <div class="form-table-control">
-            <div class="input-group-control">
-                <label for="">技能名</label>
-                <div>
-                    <input type="text" class="form-control" [formField]="skillForm.name">
-                </div>
-            </div>
-            <div class="input-group-control">
-                <label for="">技能等级</label>
-                <div>
-                    <input type="text" class="form-control" [formField]="skillForm.level">
-                </div>
+        <div class="input-group-control">
+            <label for="">物品数量</label>
+            <div>
+                <input type="number" class="form-control" [formField]="goodsForm.amount">
             </div>
         </div>
-    </app-dialog-box>
+    </div>
+</app-dialog-box>
+<app-dialog-box #skillModal [scrollable]="false">
+    <div class="form-table-control">
+        <div class="input-group-control">
+            <label for="">技能名</label>
+            <div>
+                <input type="text" class="form-control" [formField]="skillForm.name">
+            </div>
+        </div>
+        <div class="input-group-control">
+            <label for="">技能等级</label>
+            <div>
+                <input type="text" class="form-control" [formField]="skillForm.level">
+            </div>
+        </div>
+    </div>
+</app-dialog-box>

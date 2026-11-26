@@ -1,1 +1,17 @@
 @use '../../../../theme/theme';
+
+.rule-item {
+    background-color: var(--#{theme.$prefix}panel);
+    border: 1px solid var(--#{theme.$prefix}border);
+    padding: .8rem;
+    border-radius: .375rem;
+    margin: 0.4rem;
+    .item-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+    }
+    .item-body {
+        color: var(--#{theme.$prefix}meta-text);
+        padding: .4rem 0;
+    }
+}

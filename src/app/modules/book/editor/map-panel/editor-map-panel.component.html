@@ -1,7 +1,7 @@
 <div class="dialog-map" [hidden]="!visible()">
     <div class="dialog-header">
         <div class="tool-bar">
-            <div class="tool-item">
+            <div class="tool-item" (click)="tapAdd(modal)">
                 <i class="iconfont icon-plus"></i>
             </div>
         </div>
@@ -12,3 +12,20 @@
         </div>
     </div>
 </div>
+
+<app-dialog-box #modal [scrollable]="false">
+    <div class="form-table-control">
+        <div class="input-group-control">
+            <label for="">地点</label>
+            <div>
+                <input type="text" class="form-control" [formField]="editForm.name" placeholder="地点">
+            </div>
+        </div>
+        <div class="input-group-control">
+            <label for="">介绍</label>
+            <div>
+                <textarea class="form-control" [formField]="editForm.content" placeholder="内容"></textarea>
+            </div>
+        </div>
+    </div>
+</app-dialog-box>

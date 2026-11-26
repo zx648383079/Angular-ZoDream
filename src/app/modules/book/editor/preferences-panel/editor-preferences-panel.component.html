@@ -10,15 +10,21 @@
     </div>
     <div class="panel-body">
         @for (item of items(); track $index) {
-            <div class="role-item">
-                <span>{{ item.name }}</span>
+            <div class="rule-item">
+                <div class="item-title">{{ item.name }}</div>
+                <div class="item-body">{{ item.content }}</div>
+                <div class="btn-group">
+                    <a class="btn btn-outline-primary" (click)="tapCopy(item)">复制</a>
+                    <a class="btn btn-outline-info" (click)="tapEdit(item)">编辑</a>
+                    <a class="btn btn-outline-danger" (click)="tapRemove(item)">删除</a>
+                </div>
             </div>
         }
         @if (subOpen()) {
         <div class="panel-flip-layer">
             <div class="panel-header">
                 <i class="iconfont icon-chevron-left panel-pin-left" (click)="subOpen.set(false)"></i>
-                设定
+                {{ editForm.id().value() > 0 ? '编辑' : '新增' }}设定
                 <app-action-button class="panel-pin-right" [disabled]="editForm().invalid()" (tapped)="tapSubmit($event)">
                     <i class="iconfont icon-check"></i>
                 </app-action-button>

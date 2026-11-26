@@ -122,7 +122,8 @@ export interface IBookRole {
     name: string;
     avatar: string;
     description: string;
-    character: string;
+    keywords: string;
+    content: string;
     properties: string;
     x: number;
     y: number;
@@ -145,6 +146,16 @@ export interface IBookRoleRelation {
 export interface IBookEvent {
     id: number;
     name: string;
+    description: string;
+    content: string;
+    start_at: string;
+    end_at: string;
+    items?: IBookEventNode[];
+}
+
+export interface IBookEventNode {
+    time: string;
+    content: string;
 }
 
 export interface IBookMap {
@@ -155,6 +166,7 @@ export interface IBookMap {
 export interface IBookRule {
     id: number;
     name: string;
+    content: string;
 }
 
 export interface IBookSpiderItem {

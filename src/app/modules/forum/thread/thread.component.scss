@@ -103,7 +103,7 @@
         }
     }
     .title-text {
-        color: #333;
+        color: var(--#{theme.$prefix}body-text);
     }
     .item-title {
         padding-left: 20px;

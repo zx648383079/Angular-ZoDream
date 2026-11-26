@@ -1,6 +1,6 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { BookService } from '../book.service';
-import { IBookEvent } from '../../model';
+import { IBookEvent, IBookEventNode } from '../../model';
 import { form, required } from '@angular/forms/signals';
 import { DialogService } from '../../../../components/dialog';
 import { ButtonEvent } from '../../../../components/form';
@@ -27,10 +27,12 @@ export class EditorEventPanelComponent {
         per_page: 20,
     }));
     public readonly editForm = form(signal({
+        id: 0,
         name: '',
-        content: ''
+        description: '',
+        items: <IBookEventNode[]>[]
     }), schemaPath => {
-        required(schemaPath.content, {message: 'Content is required.'});
+        required(schemaPath.description, {message: 'Content is required.'});
         required(schemaPath.name, {message: 'Name is required.'});
     });
     private booted = false;
@@ -44,6 +46,36 @@ export class EditorEventPanelComponent {
     }
 
     public tapAdd() {
+        this.editForm().value.set({
+            id: 0,
+            name: '',
+            description: '',
+            items: []
+        });
+        this.subOpen.set(true);
+    }
+
+    public tapAddNode() {
+        this.editForm.items().value.update(v => [...v, {
+            time: '',
+            content: ''
+        }]);
+    }
+
+    public tapRemoveNode(i: number) {
+        this.editForm.items().value.update(v => v.filter((_, j) => j !== i));
+    }
+
+    public tapEdit(item: IBookEvent) {
+        if (!item.items) {
+            item.items = item.content ? JSON.parse(item.content) : [];
+        }
+        this.editForm().value.set({
+            id: item.id,
+            name: item.name,
+            description: item.description,
+            items: item.items!
+        });
         this.subOpen.set(true);
     }
 
@@ -51,10 +83,17 @@ export class EditorEventPanelComponent {
         if (this.editForm().invalid()) {
             return;
         }
+        const data = this.editForm().value() as any;
+        data.items = data.items.filter((i: IBookEventNode) => i.content);
+        if (data.items.length > 0) {
+            data.start_at = data.items[0].time;
+            data.end_at = data.items[data.items.length - 1].time;
+        }
+        data.content = JSON.stringify(data.items);
         e?.enter();
         this.service.eventSave({
             book: this.targetId(),
-            ...this.editForm().value()
+            ...data
         }).subscribe({
             next: _ => {
                 e?.reset();
@@ -87,7 +126,10 @@ export class EditorEventPanelComponent {
             next: res => {
                 this.hasMore = res.paging.more;
                 this.isLoading.set(false);
-                this.items.set(res.data);
+                this.items.set(res.data.map(i => {
+                    i.items = i.content ? JSON.parse(i.content) : [];
+                    return i;
+                }));
                 this.queries().value.set(queries);
             },
             error: () => {

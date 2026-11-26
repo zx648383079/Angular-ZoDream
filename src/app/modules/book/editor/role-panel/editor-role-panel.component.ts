@@ -26,7 +26,7 @@ export class EditorRolePanelComponent {
         name: '',
         avatar: '',
         description: '',
-        character: '',
+        keywords: '',
         link: '',
         from: '',
         type: 'new'
@@ -155,7 +155,7 @@ export class EditorRolePanelComponent {
             name: item.name,
             avatar: item.avatar,
             description: item.description,
-            character: item.character,
+            keywords: item.keywords,
             type: 'new',
             from: '',
         });
@@ -199,7 +199,7 @@ export class EditorRolePanelComponent {
             name: event.to?.name || '',
             avatar: '',
             description: '',
-            character: '',
+            keywords: '',
             from: event.from?.name || '',
             type: event.type,
         });

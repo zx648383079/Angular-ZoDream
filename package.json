@@ -51,7 +51,7 @@
         "@types/jasmine": "^7.0.0",
         "@types/katex": "^0.16.8",
         "@types/marked": "^6.0.0",
-        "@types/node": "^26.6.10",
+        "@types/node": "^26.6.11",
         "codelyzer": "^6.0.2",
         "jasmine-core": "^7.0.2",
         "jasmine-spec-reporter": "^7.0.0",

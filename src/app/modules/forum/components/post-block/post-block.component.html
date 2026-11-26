@@ -28,125 +28,145 @@
             } @else {
                 <a (click)="tapBlock(block)">{{ block.content }}</a>
             }
-        } @else if (block.type === 98 && block['tag'] === 'at') {
-            @if (block['hide']) {
-                <div class="quote">
-                    <blockquote>
+        } @else if (block.type === 98) {
+            @switch (block['tag']) {
+                @case ('at') {
+                    @if (block['hide']) {
+                        <div class="quote">
+                            <blockquote>
+                                <a (click)="tapBlock(block)">{{ block.content }}</a> 
+                                <div class="quote-body">
+                                    <div class="hide-locked-node">
+                                        <i class="iconfont icon-lock"></i> 
+                                        <ng-container i18n>The content of this post is only visible to the owner</ng-container>
+                                    </div>
+                                </div>
+                            </blockquote>
+                        </div>
+                    } @else if (block['text']) {
+                        <div class="quote">
+                            <blockquote>
+                                <a (click)="tapBlock(block)">{{ block.content }}</a> 
+                                <div class="quote-body">
+                                    {{ block['text'] }}
+                                </div>
+                            </blockquote>
+                        </div>
+                    } @else if (block['thread']) {
                         <a (click)="tapBlock(block)">{{ block.content }}</a> 
-                        <div class="quote-body">
-                            <div class="hide-locked-node">
-                                 <i class="iconfont icon-lock"></i> 
-                                 <ng-container i18n>The content of this post is only visible to the owner</ng-container>
-                            </div>
-                        </div>
-                    </blockquote>
-                </div>
-            } @else if (block['text']) {
-                <div class="quote">
-                    <blockquote>
-                        <a (click)="tapBlock(block)">{{ block.content }}</a> 
-                        <div class="quote-body">
-                            {{ block['text'] }}
-                        </div>
-                    </blockquote>
-                </div>
-            } @else if (block['thread']) {
-                <a (click)="tapBlock(block)">{{ block.content }}</a> 
-            } @else {
-                {{ block.content }}
-            }
-        } @else if (block.type === 98 && block['tag'] === 'audio') {
-            <app-audio-player [src]="block['src']" />
-        } @else if (block.type === 98 && block['tag'] === 'video') {
-            <app-video-player [src]="block['src']" />
-        } @else if (block.type === 98 && block['tag'] === 'code') {
-            <app-code-block [value]="block.content" [lang]="block['language']" [src]="block['src']" />
-        } @else if (block.type === 98 && block['tag'] === 'hide') {
-            @if (block['name']) {
-                <div class="hide-locked-node">
-                    <i class="iconfont icon-lock"></i> {{ block['name'] }}
-                    <ng-container i18n>,If you want to view the hidden content of this post, Please</ng-container>
-                    <a (click)="tapBlock(block)" i18n>Reply</a>
-                </div>
-            } @else if (block.content) {
-                 <div class="hide-open-node">
-                    <div class="node-tip" i18n>The hidden content of this post</div>
-                    <app-post-block [value]="block.content" (tapped)="tapBlock($event)" />
-                </div>
-            }
-        } @else if (block.type === 98 && block['tag'] === 'hide_buy') {
-            @if (block['name']) {
-                <div class="hide-locked-node">
-                    <i class="iconfont icon-lock"></i> {{ block['name'] }}<ng-container i18n>,If you want to view the hidden content of this post, Please</ng-container>
-                    <a (click)="tapBlock(block)">
-                        <ng-container i18n>Buy</ng-container>
-                        [{{ block['price'] }}]</a>
-                </div>
-            }
-        } @else if (block.type === 98 && block['tag'] === 'file_login') {
-            <div class="file-down-node">
-                <p><i class="iconfont icon-file-archive-o"></i> [<a (click)="tapBlock(block)" i18n>Sign in</a>]</p>
-                <p>{{ block['size'] | size }}
-                    <ng-container i18n>, Downloads: </ng-container>
-                    {{ block['count'] | numberFormat }}</p>
-            </div>
-        } @else if (block.type === 98 && block['tag'] === 'file') {
-            @if (block['error']) {
-                <div class="file-down-node">
-                    <p><i class="iconfont icon-file-archive-o"></i> 
-                    <ng-container i18n>[File does not exist]</ng-container>
-                    </p>
-                </div>
-            } @else {
-                <div class="file-down-node">
-                    <p><i class="iconfont icon-file-archive-o"></i> [<a (click)="tapBlock(block)" i18n>Download</a>]</p>
-                    <p>{{ block['size'] | size }}
-                    <ng-container i18n>, Downloads: </ng-container>
-                        {{ block['count'] | numberFormat }}</p>
-                </div>
-            }
-        } @else if (block.type === 98 && block['tag'] === 'file_buy') {
-            <div class="file-down-node">
-                <p><i class="iconfont icon-file-archive-o"></i> [<a (click)="tapBlock(block)">
-                    <ng-container i18n>Buy</ng-container>
-                    ({{ block['price'] }})</a>]</p>
-                <p>{{ block['size'] | size }}
-                    <ng-container i18n>, Downloads: </ng-container>
-                    {{ block['count'] | numberFormat }}</p>
-            </div>
-        } @else if (block.type === 98 && block['tag'] === 'vote') {
-            <div class="vote-box">
-                {{ block.content }}
-                @for (item of block['items']; track $index) {
-                    @if (block['editable']) {
-                        <div class="vote-check-item" (click)="tapVoteItem(block, item)">
-                            <i class="iconfont" [id]="item.id" [class]="{'icon-square-o': !item.checked, 'icon-check-square-o': item.checked}"></i>
-                            <label [for]="item.id">{{ item.no }}. {{ item.value }}</label>
-                        </div>
                     } @else {
-                        <div class="vote-item">
-                            <span>{{ item.no }}. {{ item.value }}</span>
-                            <div class="vote-progress" [title]="item.count + '/' + block['total']">
-                                <div class="progress">
-                                    <div class="progress-bar" [style]="{width: item.percentage + '%'}">{{ item.count + '/' + block['total'] }}</div>
-                                </div>
-                                <div class="vote-label">
-                                    {{ item.percentage }}% (<em>{{ item.count }}</em>)
-                                </div>
-                            </div>
-                            
+                        {{ block.content }}
+                    }
+                }
+                @case ('audio') {
+                    <app-audio-player [src]="block['src']" />
+                }
+                @case ('video') {
+                    <app-video-player [src]="block['src']" />
+                }
+                @case ('code') {
+                     <app-code-block [value]="block.content" [lang]="block['language']" [src]="block['src']" />
+                }
+                @case ('hide') {
+                    @if (block['name']) {
+                        <div class="hide-locked-node">
+                            <i class="iconfont icon-lock"></i> {{ block['name'] }}
+                            <ng-container i18n>,If you want to view the hidden content of this post, Please</ng-container>
+                            <a (click)="tapBlock(block)" i18n>Reply</a>
+                        </div>
+                    } @else if (block.content) {
+                        <div class="hide-open-node">
+                            <div class="node-tip" i18n>The hidden content of this post</div>
+                            <app-post-block [value]="block.content" (tapped)="tapBlock($event)" />
                         </div>
                     }
                 }
-                @if (block['editable']) {
-                <div class="vote-footer">
-                    <p i18n>You can choose up to {{ block['max'] }} items</p>
-                    <button class="btn btn-primary" (click)="tapVoteSubmit(block)" i18n>Submit</button>
-                </div>
+                @case ('hide_buy') {
+                    @if (block['name']) {
+                        <div class="hide-locked-node">
+                            <i class="iconfont icon-lock"></i> {{ block['name'] }}<ng-container i18n>,If you want to view the hidden content of this post, Please</ng-container>
+                            <a (click)="tapBlock(block)">
+                                <ng-container i18n>Buy</ng-container>
+                                [{{ block['price'] }}]</a>
+                        </div>
+                    }
                 }
-                
-            </div>
-        } @else if (block.type === 99) {
+                @case ('file_login') {
+                    <div class="file-down-node">
+                        <p><i class="iconfont icon-file-archive-o"></i> [<a (click)="tapBlock(block)" i18n>Sign in</a>]</p>
+                        <p>{{ block['size'] | size }}
+                            <ng-container i18n>, Downloads: </ng-container>
+                            {{ block['count'] | numberFormat }}</p>
+                    </div>
+                }
+                @case ('file') {
+                    @if (block['error']) {
+                        <div class="file-down-node">
+                            <p><i class="iconfont icon-file-archive-o"></i> 
+                            <ng-container i18n>[File does not exist]</ng-container>
+                            </p>
+                        </div>
+                    } @else {
+                        <div class="file-down-node">
+                            <p><i class="iconfont icon-file-archive-o"></i> [<a (click)="tapBlock(block)" i18n>Download</a>]</p>
+                            <p>{{ block['size'] | size }}
+                            <ng-container i18n>, Downloads: </ng-container>
+                                {{ block['count'] | numberFormat }}</p>
+                        </div>
+                    }
+                }
+                @case ('file_buy') {
+                    <div class="file-down-node">
+                        <p><i class="iconfont icon-file-archive-o"></i> [<a (click)="tapBlock(block)">
+                            <ng-container i18n>Buy</ng-container>
+                            ({{ block['price'] }})</a>]</p>
+                        <p>{{ block['size'] | size }}
+                            <ng-container i18n>, Downloads: </ng-container>
+                            {{ block['count'] | numberFormat }}</p>
+                    </div>
+                }
+                @case ('coupon') {
+                    <div class="coupon-open-node" [class]="{'--with-expire': block['is_expired']}" [title]="block['alt']">
+                        <div class="node-body">{{ block['content'] }}</div>
+                        <i class="iconfont icon-copy copy-icon" [class]="{'icon-copy': !isCopied(), 'icon-check': isCopied()}" (click)="tapCopy(block['content'])"></i>
+                    </div>
+                }
+                @case ('vote') {
+                    <div class="vote-box">
+                        {{ block.content }}
+                        @for (item of block['items']; track $index) {
+                            @if (block['editable']) {
+                                <div class="vote-check-item" (click)="tapVoteItem(block, item)">
+                                    <i class="iconfont" [id]="item.id" [class]="{'icon-square-o': !item.checked, 'icon-check-square-o': item.checked}"></i>
+                                    <label [for]="item.id">{{ item.no }}. {{ item.value }}</label>
+                                </div>
+                            } @else {
+                                <div class="vote-item">
+                                    <span>{{ item.no }}. {{ item.value }}</span>
+                                    <div class="vote-progress" [title]="item.count + '/' + block['total']">
+                                        <div class="progress">
+                                            <div class="progress-bar" [style]="{width: item.percentage + '%'}">{{ item.count + '/' + block['total'] }}</div>
+                                        </div>
+                                        <div class="vote-label">
+                                            {{ item.percentage }}% (<em>{{ item.count }}</em>)
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            }
+                        }
+                        @if (block['editable']) {
+                        <div class="vote-footer">
+                            <p i18n>You can choose up to {{ block['max'] }} items</p>
+                            <button class="btn btn-primary" (click)="tapVoteSubmit(block)" i18n>Submit</button>
+                        </div>
+                        }
+                        
+                    </div>
+                }
+            }
+            
+        }  @else if (block.type === 99) {
             <br/>
         }
     }
