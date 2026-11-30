@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, Renderer2, afterNextRender, effect, inject, input, output, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, Renderer2, afterNextRender, effect, inject, input, output, signal, untracked, viewChild } from '@angular/core';
 import { ContextMenuComponent } from '../context-menu';
 import { randomInt } from '../../theme/utils';
 import { MindConfirmEvent, MindLinkSource, MindPointSource, MindUpdateEvent } from './model';
@@ -66,8 +66,10 @@ export class MindComponent {
         effect(() => {
             this.items();
             this.linkItems();
-            this.refreshPoint();
-            this.refresh();
+            untracked(() => {
+                this.refreshPoint();
+                this.refresh();
+            });
         });
         afterNextRender({
             write: () => {

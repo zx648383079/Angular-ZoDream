@@ -149,6 +149,11 @@ export class AgreementEditorComponent implements FormValueControl<IAgreementGrou
             if (!item.children) {
                 item.children = [];
             }
+            for (const it of item.children) {
+                if (!it.b) {
+                    it.b = false;
+                }
+            }
             items.push(item);
         });
         this.items.set(items);
