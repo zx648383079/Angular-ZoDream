@@ -2,9 +2,9 @@
 
 <div class="container-fluid">
     <div class="form-table-control panel-container">
-        @if (languageItems.length > 1) {
+        @if (languageItems().length > 1) {
         <div class="language-toggle">
-            @for (item of languageItems; track $index) {
+            @for (item of languageItems(); track $index) {
                 <a (click)="loadDetail(item.id, item.value)" [class]="{active: item.value === dataForm.language().value()}">{{ item.name }}</a>
             }
         </div>
@@ -33,6 +33,7 @@
 
         <div class="input-group-control">
             <label for="content">内容</label>
+            <div class="flex-bottom"><div class="control-tooltip text-danger">* 请手动点击<i class="iconfont icon-check text-primary"></i>保存内容</div></div>
         </div>
         <app-agreement-editor id="content" [formField]="dataForm.content" />
         <div class="input-group-control">

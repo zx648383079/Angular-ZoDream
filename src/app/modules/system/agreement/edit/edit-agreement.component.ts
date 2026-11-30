@@ -34,7 +34,7 @@ export class EditAgreementComponent {
         required(schemaPath.content);
     });
 
-    public languageItems: IItem[] = [];
+    public readonly languageItems = signal<IItem[]>([]);
 
     constructor() {
         this.route.params.subscribe(params => {
@@ -48,7 +48,7 @@ export class EditAgreementComponent {
     public loadDetail(id: any, lang?: string) {
         if (id && id  > 0) {
             this.service.agreement(id).subscribe(res => {
-                this.languageItems = res.languages!;
+                this.languageItems.set(res.languages!);
                 this.dataModel.set({
                     id: res.id,
                     name: res.name,

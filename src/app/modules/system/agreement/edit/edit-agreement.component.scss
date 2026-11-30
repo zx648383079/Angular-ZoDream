@@ -1,3 +1,4 @@
+@use '../../../../theme/theme';
 .language-toggle {
     display: inline-block;
     margin-right: 1.25rem;
@@ -19,4 +20,9 @@
             cursor: not-allowed;
         }
     }
+}
+
+.flex-bottom {
+    display: inline-flex;
+    align-items: end;
 }
