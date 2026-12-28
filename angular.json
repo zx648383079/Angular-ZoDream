@@ -134,6 +134,12 @@
                     "options": {
                         "buildTarget": "angular-zodream:build"
                     }
+                },
+                "test": {
+                "builder": "@angular/build:unit-test",
+                    "options": {
+                        "providersFile": "src/test-providers.ts"
+                    }
                 }
             }
         }
