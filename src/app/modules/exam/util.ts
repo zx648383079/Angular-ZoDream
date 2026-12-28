@@ -20,7 +20,8 @@ export const intToABC = (v: number): string => {
         if (v < 26) {
             break;
         }
-        v = Math.floor(v / 26);
+        // 下一位也从 0 开始，26 对应 AA。
+        v = Math.floor(v / 26) - 1;
     }
     return items.reverse().join('');
 };
