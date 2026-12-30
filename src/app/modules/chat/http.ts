@@ -4,8 +4,7 @@ import { eachObject } from '../../theme/utils';
 
 export const COMMAND_AUTH = 'auth';
 export const COMMAND_HEARTBEAT = 'heartbeat';
-export const COMMAND_PONG = 'pong';
-export const COMMAND_ERROR = 'error';
+
 export const COMMAND_PROFILE = 'chat/user';
 export const COMMAND_MESSAGE = 'chat/message';
 export const COMMAND_HISTORY = 'chat/chat';
@@ -16,6 +15,28 @@ export const COMMAND_MESSAGE_PING = 'chat/message/ping';
 export const COMMAND_MESSAGE_SEND = 'chat/message/send';
 export const COMMAND_MESSAGE_REVOKE = 'chat/message/revoke'; // 撤回
 export const COMMAND_MESSAGE_TYPING = 'chat/message/typing'; // 输入中...
+
+export const NOTIFY_PONG = 'pong';
+export const NOTIFY_ERROR = 'error';
+export const NOTIFY_READ_RECEIPT = 'read_receipt';
+export const NOTIFY_ONLINE_STATUS = 'online_status';
+
+export const NOTIFY_FRIEND_REQUEST = 'friend_request';
+export const NOTIFY_FRIEND_ACCEPTED = 'friend_accepted';
+export const NOTIFY_FRIEND_REJECTED = 'friend_rejected';
+export const NOTIFY_FRIEND_REMOVED = 'friend_removed';
+export const NOTIFY_BLOCKED = 'blocked';
+
+
+export const NOTIFY_GROUP_INVITED = 'group_invited';
+export const NOTIFY_GROUP_DISSOLVED = 'group_dissolved';
+export const NOTIFY_GROUP_REMOVED = 'group_removed';
+export const NOTIFY_GROUP_JPIN_REQUEST = 'group_join_request';
+export const NOTIFY_GROUP_JOIN_RESULT = 'group_join_result';
+export const NOTIFY_KICKED = 'kicked';
+export const NOTIFY_MUTED = 'muted';
+
+
 
 export type RequestCallback = (data?: any) => void;
 
@@ -59,6 +80,9 @@ export class HttpRequest implements IRequest {
             request = this.http.post(event, data);
         }
         request.subscribe(res => {
+            if ([COMMAND_MESSAGE_TYPING].indexOf(event) >= 0) {
+                return;
+            }
             this.trigger(event, res);
         });
         return this;

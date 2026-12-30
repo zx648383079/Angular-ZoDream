@@ -4,5 +4,6 @@ export const environment = {
     assetUri: '<asset base uri>',
     appid: '<appid>',
     secret: '<secret>',
+    realtime: false, // 使用 ws 进行长连接
     providers: [],
 };

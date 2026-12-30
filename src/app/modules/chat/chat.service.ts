@@ -156,8 +156,8 @@ export class ChatService {
         return this.http.post<IDataOne<IMessage>>(uri, form);
     }
 
-    public revoke(id: any) {
-        return this.http.delete<IDataOne<boolean>>('chat/message/revoke', {params: {id}});
+    public revoke(params: any) {
+        return this.http.delete<IDataOne<boolean>>('chat/message/revoke', {params});
     }
 
     public batch(data: {

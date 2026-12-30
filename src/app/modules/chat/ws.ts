@@ -1,6 +1,6 @@
 import { FileUploadService } from '../../theme/services';
 import { eachObject } from '../../theme/utils';
-import { COMMAND_AUTH, COMMAND_HEARTBEAT, COMMAND_MESSAGE_PING, COMMAND_PONG, IRequest, RequestCallback } from './http';
+import { COMMAND_AUTH, COMMAND_HEARTBEAT, COMMAND_MESSAGE_PING, IRequest, NOTIFY_PONG, RequestCallback } from './http';
 
 interface IWsOption {
     prefix?: string;
@@ -132,7 +132,7 @@ export class WsRequest implements IRequest {
     }
     public messageReceivedFromConn(evt: MessageEvent<string>) {
         const message = this.unpack(evt.data);
-        if (message.event === COMMAND_PONG) {
+        if (message.event === NOTIFY_PONG) {
             return;
         }
         if (message.event) {

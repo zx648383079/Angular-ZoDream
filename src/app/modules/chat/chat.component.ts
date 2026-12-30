@@ -10,7 +10,7 @@ import {
     IGroup,
     IChatWith
 } from './model';
-import { COMMAND_MESSAGE, IRequest, COMMAND_MESSAGE_PING, COMMAND_ERROR, COMMAND_HISTORY, COMMAND_PROFILE, COMMAND_FRIENDS, COMMAND_GROUPS } from './http';
+import { COMMAND_MESSAGE, IRequest, COMMAND_MESSAGE_PING, COMMAND_HISTORY, COMMAND_PROFILE, COMMAND_FRIENDS, COMMAND_GROUPS, NOTIFY_ERROR, NOTIFY_ONLINE_STATUS, NOTIFY_FRIEND_REQUEST, NOTIFY_FRIEND_ACCEPTED, NOTIFY_FRIEND_REJECTED, NOTIFY_FRIEND_REMOVED, NOTIFY_BLOCKED, NOTIFY_GROUP_INVITED, NOTIFY_GROUP_DISSOLVED, NOTIFY_GROUP_REMOVED, NOTIFY_GROUP_JPIN_REQUEST, NOTIFY_KICKED, NOTIFY_MUTED, COMMAND_MESSAGE_REVOKE, COMMAND_MESSAGE_SEND, COMMAND_MESSAGE_TYPING, NOTIFY_READ_RECEIPT, NOTIFY_GROUP_JOIN_RESULT } from './http';
 import { emptyValidate } from '../../theme/validators';
 import { IEmoji } from '../../theme/models/seo';
 import { Recorder } from './recorder';
@@ -27,6 +27,7 @@ import { SelectDialogComponent } from './select/select-dialog.component';
 import { form, required } from '@angular/forms/signals';
 import { interval, Subscription, switchMap } from 'rxjs';
 import { TeamCreateComponent } from './team/create/team-create.component';
+import { Router } from '@angular/router';
 
 const LOOP_SPACE_TIME = 20;
 interface IChatUser extends IChatWith {
@@ -45,6 +46,13 @@ interface IMessagePing {
     next_time: number;
 }
 
+interface INotifyContext {
+    from: number;
+    to: number;
+    to_type: number;
+    message_id: string;
+}
+
 @Component({
     standalone: false,
     selector: 'app-chat',
@@ -53,8 +61,10 @@ interface IMessagePing {
 })
 export class ChatComponent {
     private readonly service = inject(ChatService);
+    private readonly authService = inject(AuthService);
     private readonly toastrService = inject(DialogService);
     private readonly themeService = inject(ThemeService);
+    private readonly router = inject(Router);
     private readonly injector = inject(Injector);
     private readonly destroyRef = inject(DestroyRef);
 
@@ -83,8 +93,8 @@ export class ChatComponent {
     }));
 
     public readonly histories = signal<IChatHistory[]>([]);
-
     public readonly friends = signal<IFriendGroup[]>([]);
+    public readonly groups = signal<IGroup[]>([]);
 
     public readonly user = signal<IFriend|null>(null);
 
@@ -93,7 +103,7 @@ export class ChatComponent {
     public readonly page = signal(1);
     private hasMore = true;
     public readonly isLoading = signal(false);
-    public readonly messageItems = signal<IMessageBase[]>([]);
+    public readonly messageItems = signal<IMessage[]>([]);
     public readonly messageForm = form(signal({
         content: ''
     }), schemaPath => {
@@ -108,13 +118,13 @@ export class ChatComponent {
 
 
     private request?: IRequest;
-    public editClassify: any = {
-        id: 0,
-        name: ''
-    };
-    public editProfile: any = {
-        remark: '',
-    };
+    // public editClassify: any = {
+    //     id: 0,
+    //     name: ''
+    // };
+    // public editProfile: any = {
+    //     remark: '',
+    // };
 
     constructor() {
         this.themeService.titleChanged.next($localize `Chat`);
@@ -150,8 +160,8 @@ export class ChatComponent {
     }
 
     private initRequest() {
-        this.request!.on(COMMAND_ERROR, res => {
-            this.toastrService.warning(typeof res === 'object' ? res.message : res);
+        this.request!.on(NOTIFY_ERROR, res => {
+            this.toastrService.warning(typeof res === 'object' ? (res.message || '消息被服务端拒绝') : res);
         }).on(COMMAND_MESSAGE, res => {
             if (!res.data) {
                 return;
@@ -191,6 +201,93 @@ export class ChatComponent {
             this.spaceTime = LOOP_SPACE_TIME;
             this.isLoading.set(false);
             this.startTimer();
+        }).on(NOTIFY_ONLINE_STATUS, (res: {from: number, online: boolean}) => {
+            this.histories.update(v => v.map(i => {
+                if (i.id === res.from) {
+                    i.user.is_online = res.online;
+                }
+                return i;
+            }));
+        }).on(COMMAND_MESSAGE_SEND, (res: IMessage) => {
+            this.addMessage(res);
+        }).on(NOTIFY_READ_RECEIPT, (res: {from: number}) => {
+            
+        }).on(COMMAND_MESSAGE_TYPING, (res: {from: number}) => {
+            if (!this.isChatWith(res.from, 0)) {
+                return;
+            }
+            // 添加输入标记
+        }).on(COMMAND_MESSAGE_REVOKE, (res: {from: number, to: number, to_type: number, message_id: number}) => {
+            if (!this.isChatWith(res.to_type > 0 ? res.from : res.to, res.to_type)) {
+                return;
+            }
+            this.messageItems.update(v => v.map(i => {
+                if (i.id === res.message_id) {
+                    return <IMessage>{
+                        type: 99,
+                        content: `"${i.user.name}" 撤回一条消息`,
+                        user: i.user,
+                        created_at: i.created_at
+                    };
+                }
+                return i;
+            }));
+        }).on(NOTIFY_FRIEND_REQUEST, (res: {from: number}) => {
+            this.tapApplyLog();
+        }).on(NOTIFY_FRIEND_ACCEPTED, (res: {from: number}) => {
+            this.request?.emit(COMMAND_FRIENDS);
+        }).on(NOTIFY_FRIEND_REJECTED, (res: {from: number}) => {
+            
+        }).on(NOTIFY_FRIEND_REMOVED, (res: {from: number}) => {
+            this.request?.emit(COMMAND_FRIENDS);
+            this.closeIf(res.from, 0);
+            this.toastrService.error('好友关系已解除');
+        }).on(NOTIFY_BLOCKED, (res: {from: number, message_id: string}) => {
+            this.request?.emit(COMMAND_FRIENDS);
+            if (!this.isChatWith(res.from, 0)) {
+                return;
+            }
+            if (res.message_id) {
+                this.messageItems.update(v => v.filter(i => i.message_id !== res.message_id));
+            }
+            this.toastrService.error('对方已将你拉黑，无法发送消息');
+        }).on(NOTIFY_GROUP_INVITED, (res: {from: number}) => {
+            this.request?.emit(COMMAND_GROUPS);
+        }).on(NOTIFY_GROUP_DISSOLVED, (res: {to: number}) => {
+            this.groups.update(v => v.filter(i => i.id !== res.to));
+            if (!this.isChatWith(res.to, 1)) {
+                return;
+            }
+            this.toastrService.error('群已被解散');
+            this.closeIf(res.to, 1);
+        }).on(NOTIFY_GROUP_REMOVED, (res: {to: number}) => {
+            this.groups.update(v => v.filter(i => i.id !== res.to));
+            if (!this.isChatWith(res.to, 1)) {
+                return;
+            }
+            this.toastrService.error('你已被移出该群');
+            this.closeIf(res.to, 1);
+        }).on(NOTIFY_GROUP_JPIN_REQUEST, (res: {from: number}) => {
+            this.toastrService.tip('有人申请加入群聊');
+            this.tapApplyLog();
+        }).on(NOTIFY_GROUP_JOIN_RESULT, (res: {from: number, approved: boolean}) => {
+            if (res.approved) {
+                this.request?.emit(COMMAND_GROUPS);
+            }
+            this.toastrService.tip(res.approved ? '入群申请已通过' : '入群申请未通过');
+        }).on(NOTIFY_KICKED, _ => {
+            this.toastrService.error('该设备已被踢下线，请重新登录');
+            this.authService.logout().subscribe(_ => {
+                this.router.navigate(['/']);
+            });
+        }).on(NOTIFY_MUTED, (res: {to: number, message_id: string}) => {
+            if (!this.isChatWith(res.to, 1)) {
+                return;
+            }
+            if (res.message_id) {
+                this.messageItems.update(v => v.filter(i => i.message_id !== res.message_id));
+            }
+            this.toastrService.error('你已被禁言，无法发送消息');
         });
     }
 
@@ -268,12 +365,25 @@ export class ChatComponent {
 
     private openChatRoom(item: IChatUser) {
         this.roomMode.set(true);
-        if (this.chatUser() && this.chatUser()!.id === item.id && this.chatUser()!.type === item.type) {
+        if (this.isChatWith(item.id, item.type)) {
             return;
         }
         this.chatUser.set(item);
         this.nextTime = 0;
         this.tapRefresh();
+    }
+
+    private isChatWith(id: number, type: number) {
+        const current = this.chatUser();
+        return current?.type === type && current.id === id;
+    }
+
+    private closeIf(id: number, type: number) {
+        if (!this.isChatWith(id, type)) {
+            return;
+        }
+        this.chatUser.set(null);
+        this.roomMode.set(false);
     }
 
     /**
@@ -378,6 +488,16 @@ export class ChatComponent {
         this.service.sendText(this.chatUser()!, this.messageForm.content().value())
             .subscribe(res => this.addMessage(res.data));
         this.messageForm.content().value.set('');
+    }
+
+    public tapInvoke(item: IMessageBase) {
+        this.service.revoke({
+            ...this.chatUser(),
+            message: item.id
+        }).subscribe({
+            next: _ => {},
+            error: err => this.toastrService.error(err)
+        });
     }
 
     private addMessage(data: IMessage|IMessage[]) {

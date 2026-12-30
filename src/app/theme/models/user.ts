@@ -22,6 +22,7 @@ export interface IUser {
     checked?: boolean;
     is_admin?: boolean;
     is_verified?: boolean;
+    is_online?: boolean;
     card_items?: IUserCard[];
     country?: string;
 }
