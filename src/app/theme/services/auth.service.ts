@@ -235,7 +235,7 @@ export class AuthService {
     /**
      * 系统启动时调用, 加载系统设置和用户登录信息
      */
-    public systemBoot(sid: string) {
+    public systemBoot() {
         let token = '';
         const user = this.loadFromStorage();
         if (user) {
@@ -257,8 +257,8 @@ export class AuthService {
             seo_configs: any,
             auth_profile: IUser|undefined,
         }>('open/batch', {
-            seo_configs: {sid},
-            auth_profile: {sid},
+            seo_configs: {},
+            auth_profile: {},
         }, options).subscribe({
             next: res => {
                 if (res.seo_configs) {

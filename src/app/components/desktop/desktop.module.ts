@@ -48,6 +48,7 @@ import { MultiImageInputComponent } from './multi-image-input/multi-image-input.
 import { UploadDialogComponent } from './upload-dialog/upload-dialog.component';
 import { ProgressDialogComponent } from './progress-dialog/progress-dialog.component';
 import { LanguageSelectorComponent } from './language-selector/language-selector.component';
+import { PayDialogComponent } from './pay-dialog/pay-dialog.component';
 
 
 const COMPONENTS = [
@@ -73,6 +74,7 @@ const COMPONENTS = [
     UploadDialogComponent,
     ProgressDialogComponent,
     LanguageSelectorComponent,
+    PayDialogComponent,
 ];
 
 const PIPES = [

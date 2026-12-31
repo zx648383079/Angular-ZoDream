@@ -7,6 +7,7 @@ import { IUser } from '../../../theme/models/user';
 import { ThemeService } from '../../../theme/services';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { assetUri, randomInt } from '../../../theme/utils';
+import { PayDialogComponent } from '../../../components/desktop';
 
 @Component({
     standalone: false,
@@ -127,6 +128,19 @@ export class ExampleChatroomComponent {
         }, 15);
     }
 
+    public tapCall() {
+        this.send({
+            type: 50,
+            content: '请求通话'
+        });
+    }
+    public tapVoice() {
+
+    }
+    public tapBonus(modal: PayDialogComponent) {
+        modal.open(6);
+    }
+
     public tapSend(e?: ButtonEvent) {
         if (this.dataForm().invalid()) {
             this.toastrService.warning($localize `Please input the content`);
@@ -134,24 +148,29 @@ export class ExampleChatroomComponent {
         }
         e?.enter();
         const data = this.dataForm().value();
-        const item = <IMessageBase>{
-            id: ++this.guid,
+        this.send({
             content: data.content,
             type: 0,
-            user: this.authUser(),
-            created_at: new Date(),
-            send_state: 0,
-        };
-        this.items.update(v => [...v, item]);
-        this.dataForm.content().value.set('');
-        setTimeout(() => {
+        }, quote => {
             e?.reset();
-            item.send_state = 2;
             this.testReply({
                 type: 0,
-                content: 'i see',
-                quote: item
+                content: 'haha',
+                quote: quote.type === 0 ? quote : undefined 
             }, 2);
+        });
+        this.dataForm.content().value.set('');
+    }
+
+    private send(data: IMessageBase|any, cb?: (data: IMessageBase) => void) {
+        data.id = ++this.guid;
+        data.created_at = new Date();
+        data.user = this.authUser();
+        data.send_state = 0;
+        this.items.update(v => [...v, data]);
+        setTimeout(() => {
+            data.send_state = 2;
+            cb && cb(data);
         }, 1000);
     }
 

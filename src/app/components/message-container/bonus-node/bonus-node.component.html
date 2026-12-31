@@ -1,8 +1,3 @@
-<!-- <div class="bonus-block" [class]="{'bonus-open': isOpen(), 'bonus-expired': value().is_expired}" (click)="tapOpen()">
-    <div class="bonus-header"></div>
-    <div class="bonus-body"></div>
-    <div class="bonus-icon" i18n>Open</div>
-</div> -->
 <div class="node-header" (click)="tapOpen()">
     <div class="node-icon">
         <i class="iconfont icon-gift"></i>
@@ -21,3 +16,14 @@
 <div class="node-footer">
     红包
 </div>
+
+@if (modalVisible()) {
+    <div class="dialog-mask" (click)="tapClose()"></div>
+    <div class="bonus-dialog-box">
+        <div class="dialog-body" [class.--with-open]="isOpen()" [class.--with-expired]="isExpired()" (click)="tapOpen()">
+            <div class="bonus-header"></div>
+            <div class="bonus-body"></div>
+            <div class="bonus-icon" i18n>Open</div>
+        </div>
+    </div>
+}

@@ -1,7 +1,11 @@
 @use '../../../theme/theme';
+@use '../../../../bootstrap/variables';
+
+$bonus: #cf3d37;
+$bonus-actived: #f78989;
 
 :host {
-    --#{theme.$prefix}node-arrow: #cf3d37;
+    --#{theme.$prefix}node-arrow: #{$bonus};
     background-color: var(--#{theme.$prefix}node-arrow);
     color: var(--#{theme.$prefix}primary-text);
     border-radius: var(--#{theme.$prefix}message-radius);
@@ -9,7 +13,7 @@
     min-width: 16rem;
     padding: 0.5em 0.625em;
     &.--with-open {
-        --#{theme.$prefix}node-arrow: #f78989;
+        --#{theme.$prefix}node-arrow: #{$bonus-actived};
     }
 }
 
@@ -34,59 +38,66 @@
     font-size: .8rem;
 }
 
-
-.bonus-large-block {
+.bonus-dialog-box {
+    position: fixed;
+    z-index: #{variables.$zindex-modal};
+    background-color: #{$bonus};
+    height: 30rem;
+    width: 20rem;
+    left: 50%;
+    top: 50%;
+    margin-top: -15rem;
+    margin-left: -10rem;
     display: block;
-    background-color: #f78989;
-    height: 15rem;
-    position: relative;
-    padding-top: 1rem;
-    min-height: 20rem;
-    .bonus-header {
-        width: 100%;
-        height: 6rem;
-        border-radius: 0 0 80% 80%;
-        position: absolute;
-        left: 0;
-        top: 0;
-        z-index: 2;
-        background-color: #f78989;
-    }
-    .bonus-body {
-        background-color: #cf3d37;
-        height: 100%;
-    }
-    .bonus-icon {
-        position: absolute;
-        left: 50%;
-        top: 4rem;
-        z-index: 3;
-        margin-left: -2rem;
-        width: 4rem;
-        height: 4rem;
-        background-color: #f8d856;
-        color: #f95151;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-    }
-    &.bonus-open {
-        background-color: transparent;
-        padding-top: 6rem;
-        .bonus-icon {
-            opacity: 0;
-        }
+    .dialog-body {
         .bonus-header {
-            border-radius: 100% 100% 0 0;
+            width: 100%;
+            height: 8rem;
+            border-radius: 0 0 80% 80%;
+            position: absolute;
+            left: 0;
+            top: 0;
+            z-index: 2;
+            background-color: #{$bonus-actived};
         }
-    }
-    &.bonus-expired {
+        .bonus-body {
+            background-color: #{$bonus};
+            height: 100%;
+        }
         .bonus-icon {
-            background-color: #c0beb5;
-            color: #c0beb5;
-            cursor: not-allowed;
+            position: absolute;
+            left: 50%;
+            top: 6rem;
+            z-index: 3;
+            margin-left: -2rem;
+            width: 4rem;
+            height: 4rem;
+            background-color: var(--#{theme.$prefix}warning);
+            color: #{$bonus};
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        &.--with-open {
+            background-color: transparent;
+            padding-top: 6rem;
+            .bonus-icon {
+                opacity: 0;
+            }
+            .bonus-header {
+                border-radius: 100% 100% 0 0;
+                margin-top: -4rem;
+            }
+        }
+        &.--with-expired {
+            .bonus-icon {
+                background-color: #c0beb5;
+                color: #c0beb5;
+                cursor: not-allowed;
+            }
         }
     }
 }
+

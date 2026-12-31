@@ -14,9 +14,22 @@ import { IBlockItem } from '../../link-rule';
 export class BonusNodeComponent {
     public readonly value = input.required<IMessageBase>();
     public readonly isOpen = signal(false);
+    public readonly modalVisible = signal(false);
+    public readonly isExpired = signal(true);
     public readonly tapped = output<IBlockItem>();
 
     public tapOpen() {
+        if (!this.modalVisible()) {
+            this.modalVisible.set(true);
+            return;
+        }
+        if (this.isExpired()) {
+            return;
+        }
         this.isOpen.set(true);
+    }
+
+    public tapClose() {
+        this.modalVisible.set(false);
     }
 }

@@ -1,20 +1,25 @@
 import * as fromAuth from './reducers/auth.reducer';
 import * as fromSys from './reducers/system.reducer';
-
-/**
- * combineReducers is another useful metareducer that takes a map of reducer
- * functions and creates a new reducer that stores the gathers the values
- * of each reducer and stores them using the reducer's key. Think of it
- * almost like a database, where every reducer is a table in the db.
- *
- * More: https://egghead.io/lessons/javascript-redux-implementing-combinereducers-from-scratch
- */
-import { ActionReducerMap } from '@ngrx/store';
+import { Action, ActionReducer, ActionReducerMap, MetaReducer } from '@ngrx/store';
 
 import { AppState as State } from './interfaces';
+import { environment } from '../../environments/environment';
 
 
-export const reducers: ActionReducerMap<State> = {
+export const reducers: ActionReducerMap<State, Action<string>> = {
     [fromAuth.AuthFeatureKey]: fromAuth.reducer,
     [fromSys.SystemFeatureKey]: fromSys.reducer,
 };
+
+function debug(
+  reducer: ActionReducer<any>
+): ActionReducer<any> {
+  return function (state, action) {
+    console.log('state', state);
+    console.log('action', action);
+
+    return reducer(state, action);
+  };
+}
+
+export const metaReducers: MetaReducer<any>[] = environment.production ? [] : [debug];

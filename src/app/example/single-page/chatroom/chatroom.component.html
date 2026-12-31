@@ -10,6 +10,9 @@
     <div class="message-tools">
         <i class="iconfont icon-smile-o"></i>
         <i class="iconfont icon-image"></i>
+        <i class="iconfont icon-microphone" (click)="tapVoice()"></i>
+        <i class="iconfont icon-camera" (click)="tapCall()"></i>
+        <i class="iconfont icon-gift" (click)="tapBonus(pay)"></i>
     </div>
     <div class="message-editor">
         <textarea i18n-placeholder placeholder="Reply to this." [formField]="dataForm.content"></textarea>
@@ -19,3 +22,4 @@
         </div>
     </div>
 </div>
+<app-pay-dialog #pay/>

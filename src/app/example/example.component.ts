@@ -17,7 +17,7 @@ export class ExampleComponent {
     private readonly themeService = inject(ThemeService);
 
 
-    public navItems: INavLink[] = [
+    public readonly navItems: INavLink[] = [
         {
             name: $localize `Home`,
             icon: 'icon-home',

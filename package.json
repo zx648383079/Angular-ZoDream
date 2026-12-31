@@ -13,7 +13,7 @@
     },
     "private": true,
     "dependencies": {
-        "@angular/aria": "^22.3.5",
+        "@angular/aria": "^22.3.6",
         "@angular/common": "^22.3.4",
         "@angular/compiler": "^22.3.4",
         "@angular/core": "^22.3.4",
@@ -36,7 +36,7 @@
         "echarts": "^6.1.0",
         "hls.js": "^1.7.5",
         "immutable": "^5.2.1",
-        "katex": "^0.19.4",
+        "katex": "^0.19.6",
         "marked": "^18.4.4",
         "ngrx-store-freeze": "^0.2.4",
         "reselect": "^5.4.0",

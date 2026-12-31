@@ -3,12 +3,12 @@ import { APP_ID, NgModule } from '@angular/core';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { ThemeModule } from './theme/theme.module';
-import { provideStore } from '@ngrx/store';
-import { reducers } from './theme/theme.reducers';
+import { StoreModule } from '@ngrx/store';
+import { reducers, metaReducers } from './theme/theme.reducers';
 import { ServiceWorkerModule } from '@angular/service-worker';
 import { environment } from '../environments/environment';
 import { DialogModule } from './components/dialog';
-import { provideHttpClient, withInterceptors, withJsonpSupport } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { ResponseInterceptorFn, TokenInterceptorFn, TransferStateInterceptorFn } from './theme/interceptors';
 import { ZreChartModule } from './components/chart';
 import * as echarts from 'echarts/core';
@@ -48,6 +48,7 @@ echarts.use([
     imports: [
         BrowserModule,
         AppRoutingModule,
+        StoreModule.forRoot(reducers, {metaReducers}),
         ThemeModule.forRoot(),
         DialogModule.forRoot(),
         ZreChartModule.forRoot({ 
@@ -61,9 +62,8 @@ echarts.use([
         }),
     ],
     providers: [
-        provideStore(reducers),
         ...environment.providers,
-        provideHttpClient(withInterceptors([TransferStateInterceptorFn, TokenInterceptorFn, ResponseInterceptorFn]), withJsonpSupport()),
+        provideHttpClient(withInterceptors([TransferStateInterceptorFn, TokenInterceptorFn, ResponseInterceptorFn])),
         // { provide: APP_BASE_HREF, useValue: '/' },
         { provide: APP_ID, useValue: 'ng-zre' },
         {

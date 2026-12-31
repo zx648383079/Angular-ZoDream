@@ -1,0 +1,66 @@
+@if (visible()) {
+<div class="dialog-mask" animate.enter="dialog-mask-opened" (click)="close()"></div>
+<div class="dialog-pay-box" animate.enter="dialog-top-opened" animate.leave="dialog-top-closed">
+    <div class="dialog-header">
+        <i class="iconfont icon-close dialog-close" (click)="close()"></i>
+        <div class="dialog-title">请输入支付密码</div>
+    </div>
+    <div class="dialog-body">
+        <div class="pay-amount">
+            <span class="currency">¥</span>
+            <span class="price">{{ amountText() }}</span>
+        </div>
+
+        <div class="pay-pin-area">
+            <div class="pay-pin" [class.is-error]="!!error()" [class.is-success]="success()" [class.is-shake]="shake()">
+                @for (slot of pinSlots; track $index) {
+                <div class="pin-cell" [class.active]="$index === pin().length && !loading() && !success()">
+                    @if ($index < pin().length) {
+                    <span class="pin-dot"></span>
+                    }
+                </div>
+                }
+            </div>
+            @if (error()) {
+            <p class="pay-error">{{ error() }}</p>
+            } @else {
+            <p class="pay-tip">输入 6 位数字支付密码</p>
+            }
+        </div>
+
+        <div class="pay-pad">
+            @if (loading()) {
+            <div class="pay-status">
+                <span class="pay-spinner"></span>
+                <p class="pay-status-text">支付中，请稍候…</p>
+            </div>
+            } @else if (success()) {
+            <div class="pay-status">
+                <svg class="pay-check" viewBox="0 0 52 52" width="52" height="52">
+                    <circle class="check-circle" cx="26" cy="26" r="24" />
+                    <path class="check-mark" d="M15 27.2l7.4 7.4L37.2 19.8" />
+                </svg>
+                <p class="pay-status-text is-success">支付成功</p>
+            </div>
+            } @else {
+            <div class="pay-keyboard">
+                @for (key of keys(); track key) {
+                @if (key === '') {
+                <span class="pay-key blank"></span>
+                } @else if (key === 'del') {
+                <button type="button" class="pay-key del" aria-label="删除" (click)="tapKey('del')">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 6H9.2L3 12l6.2 6H20a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1Z" />
+                        <path d="m12.4 9.6 4.8 4.8M17.2 9.6l-4.8 4.8" />
+                    </svg>
+                </button>
+                } @else {
+                <button type="button" class="pay-key" (click)="tapKey(key)">{{ key }}</button>
+                }
+                }
+            </div>
+            }
+        </div>
+    </div>
+</div>
+}

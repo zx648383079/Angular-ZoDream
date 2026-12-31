@@ -10,4 +10,6 @@ if (environment.production) {
     enableProdMode();
 }
 
-platformBrowser().bootstrapModule(AppModule, {providers: [provideProtractorTestingSupport()]}).catch(err => console.error(err));
+platformBrowser().bootstrapModule(AppModule, {
+    providers: [provideProtractorTestingSupport()]
+}).catch(err => console.error(err));

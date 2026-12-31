@@ -24,14 +24,11 @@ export class AppComponent {
 
 
     constructor() {
-        this.themeService.fingerprint()
-            .subscribe(res => {
-            this.auth.systemBoot(res);
-            const loading = this.document.querySelector('.loading-theme');
-            if (loading) {
-                this.renderer.setStyle(loading, "display", "none");
-            }
-        });
+        this.auth.systemBoot();
+        const loading = this.document.querySelector('.loading-theme');
+        if (loading) {
+            this.renderer.setStyle(loading, "display", "none");
+        }
         const queryFn = window.matchMedia('(min-width: 48rem)');
         this.onResize(queryFn);
         queryFn.addEventListener('change', () => this.onResize(queryFn));

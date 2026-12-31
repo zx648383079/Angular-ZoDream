@@ -171,7 +171,7 @@
                 </context-group>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/example/example.component.ts</context>
-                    <context context-type="linenumber">175</context>
+                    <context context-type="linenumber">180</context>
                 </context-group>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/modules/book/book.component.ts</context>
@@ -211,7 +211,7 @@
                 </context-group>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/example/example.component.ts</context>
-                    <context context-type="linenumber">180</context>
+                    <context context-type="linenumber">185</context>
                 </context-group>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/modules/auth/member/menu.ts</context>
@@ -263,7 +263,7 @@
                 </context-group>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/example/example.component.ts</context>
-                    <context context-type="linenumber">185</context>
+                    <context context-type="linenumber">190</context>
                 </context-group>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/modules/book/book.component.ts</context>
@@ -3030,6 +3030,10 @@
                     <context context-type="linenumber">37</context>
                 </context-group>
                 <context-group purpose="location">
+                    <context context-type="sourcefile">src/app/example/single-page/chatroom/chatroom.component.ts</context>
+                    <context context-type="linenumber">146</context>
+                </context-group>
+                <context-group purpose="location">
                     <context context-type="sourcefile">src/app/frontend/user/message/message.component.ts</context>
                     <context context-type="linenumber">124</context>
                 </context-group>
@@ -3459,7 +3463,7 @@
                 </context-group>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/components/mind/mind.component.ts</context>
-                    <context context-type="linenumber">183</context>
+                    <context context-type="linenumber">185</context>
                 </context-group>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/modules/blog/member/member.component.html</context>
@@ -3962,20 +3966,28 @@
                     <context context-type="linenumber">53</context>
                 </context-group>
             </trans-unit>
-            <trans-unit id="33149636091572968" datatype="html">
-                <source>Load more</source>
-                <target>加载更多</target>
+            <trans-unit id="7593555694782789615" datatype="html">
+                <source>Open</source>
+                <target>拆</target>
                 <context-group purpose="location">
-                    <context context-type="sourcefile">src/app/components/message-container/message-container.component.html</context>
-                    <context context-type="linenumber">3,4</context>
+                    <context context-type="sourcefile">src/app/components/message-container/bonus-node/bonus-node.component.html</context>
+                    <context context-type="linenumber">26,27</context>
+                </context-group>
+                <context-group purpose="location">
+                    <context context-type="sourcefile">src/app/modules/app-store/detail/version/version.component.html</context>
+                    <context context-type="linenumber">29,30</context>
+                </context-group>
+                <context-group purpose="location">
+                    <context context-type="sourcefile">src/app/modules/resource-store/detail/detail.component.html</context>
+                    <context context-type="linenumber">101,102</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="3099741642167775297" datatype="html">
                 <source>Download</source>
                 <target>下载</target>
                 <context-group purpose="location">
-                    <context context-type="sourcefile">src/app/components/message-container/message-container.component.html</context>
-                    <context context-type="linenumber">25</context>
+                    <context context-type="sourcefile">src/app/components/message-container/file-node/file-node.component.html</context>
+                    <context context-type="linenumber">14</context>
                 </context-group>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/modules/app-store/detail/version/version.component.html</context>
@@ -3994,20 +4006,12 @@
                     <context context-type="linenumber">32,33,99,100</context>
                 </context-group>
             </trans-unit>
-            <trans-unit id="7593555694782789615" datatype="html">
-                <source>Open</source>
-                <target>拆</target>
+            <trans-unit id="33149636091572968" datatype="html">
+                <source>Load more</source>
+                <target>加载更多</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/components/message-container/message-container.component.html</context>
-                    <context context-type="linenumber">32,33</context>
-                </context-group>
-                <context-group purpose="location">
-                    <context context-type="sourcefile">src/app/modules/app-store/detail/version/version.component.html</context>
-                    <context context-type="linenumber">29,30</context>
-                </context-group>
-                <context-group purpose="location">
-                    <context context-type="sourcefile">src/app/modules/resource-store/detail/detail.component.html</context>
-                    <context context-type="linenumber">101,102</context>
+                    <context context-type="linenumber">2,4</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="2923594098942184918" datatype="html">
@@ -4094,12 +4098,24 @@
                     <context context-type="linenumber">36</context>
                 </context-group>
             </trans-unit>
+            <trans-unit id="3845131529126592228" datatype="html">
+                <source>Chatroom</source>
+                <target>聊天室</target>
+                <context-group purpose="location">
+                    <context context-type="sourcefile">src/app/example/example.component.ts</context>
+                    <context context-type="linenumber">41</context>
+                </context-group>
+                <context-group purpose="location">
+                    <context context-type="sourcefile">src/app/example/single-page/chatroom/chatroom.component.html</context>
+                    <context context-type="linenumber">3,4</context>
+                </context-group>
+            </trans-unit>
             <trans-unit id="14142409052185215" datatype="html">
                 <source>Tour</source>
                 <target>引导页</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/example/example.component.ts</context>
-                    <context context-type="linenumber">41</context>
+                    <context context-type="linenumber">46</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="2662644497259948010" datatype="html">
@@ -4107,7 +4123,7 @@
                 <target>评论</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/example/example.component.ts</context>
-                    <context context-type="linenumber">46</context>
+                    <context context-type="linenumber">51</context>
                 </context-group>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/modules/blog/frontend/comment/comment.component.html</context>
@@ -4135,7 +4151,7 @@
                 <target>购买</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/example/example.component.ts</context>
-                    <context context-type="linenumber">51</context>
+                    <context context-type="linenumber">56</context>
                 </context-group>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/modules/forum/components/post-block/post-block.component.html</context>
@@ -4147,7 +4163,7 @@
                 <target>时间线</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/example/example.component.ts</context>
-                    <context context-type="linenumber">56</context>
+                    <context context-type="linenumber">61</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="4116911651502837995" datatype="html">
@@ -4155,7 +4171,7 @@
                 <target>文件</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/example/example.component.ts</context>
-                    <context context-type="linenumber">63</context>
+                    <context context-type="linenumber">68</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="3742657416068781599" datatype="html">
@@ -4163,7 +4179,7 @@
                 <target>编辑器</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/example/example.component.ts</context>
-                    <context context-type="linenumber">84</context>
+                    <context context-type="linenumber">89</context>
                 </context-group>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/modules/blog/member/edit/edit-blog.component.html</context>
@@ -4175,7 +4191,7 @@
                 <target>模态框</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/example/example.component.ts</context>
-                    <context context-type="linenumber">110</context>
+                    <context context-type="linenumber">115</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="7683705529753923369" datatype="html">
@@ -4183,7 +4199,7 @@
                 <target>播放器</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/example/example.component.ts</context>
-                    <context context-type="linenumber">131</context>
+                    <context context-type="linenumber">136</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="4960524097614109439" datatype="html">
@@ -4191,7 +4207,7 @@
                 <target>图表</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/example/example.component.ts</context>
-                    <context context-type="linenumber">152</context>
+                    <context context-type="linenumber">157</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="1831139682192909712" datatype="html">
@@ -4199,7 +4215,7 @@
                 <target>组件</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/example/example.component.ts</context>
-                    <context context-type="linenumber">157</context>
+                    <context context-type="linenumber">162</context>
                 </context-group>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/modules/visual/member/site/site.component.html</context>
@@ -4211,11 +4227,43 @@
                 <target>示例</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/example/example.component.ts</context>
-                    <context context-type="linenumber">192</context>
+                    <context context-type="linenumber">197</context>
                 </context-group>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/frontend/home/home.component.ts</context>
                     <context context-type="linenumber">25</context>
+                </context-group>
+            </trans-unit>
+            <trans-unit id="6975526320879571837" datatype="html">
+                <source>Reply to this.</source>
+                <target>回复一下吧~</target>
+                <context-group purpose="location">
+                    <context context-type="sourcefile">src/app/example/single-page/chatroom/chatroom.component.html</context>
+                    <context context-type="linenumber">18</context>
+                </context-group>
+                <context-group purpose="location">
+                    <context context-type="sourcefile">src/app/frontend/user/message/message.component.html</context>
+                    <context context-type="linenumber">64</context>
+                </context-group>
+            </trans-unit>
+            <trans-unit id="6490688569532630280" datatype="html">
+                <source>Send</source>
+                <target>发送</target>
+                <context-group purpose="location">
+                    <context context-type="sourcefile">src/app/example/single-page/chatroom/chatroom.component.html</context>
+                    <context context-type="linenumber">21</context>
+                </context-group>
+                <context-group purpose="location">
+                    <context context-type="sourcefile">src/app/frontend/about/about.component.html</context>
+                    <context context-type="linenumber">100</context>
+                </context-group>
+                <context-group purpose="location">
+                    <context context-type="sourcefile">src/app/frontend/user/message/message.component.html</context>
+                    <context context-type="linenumber">67</context>
+                </context-group>
+                <context-group purpose="location">
+                    <context context-type="sourcefile">src/app/modules/chat/chat.component.html</context>
+                    <context context-type="linenumber">185,186</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="917279933466788254" datatype="html">
@@ -4388,22 +4436,6 @@
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/frontend/about/about.component.html</context>
                     <context context-type="linenumber">94</context>
-                </context-group>
-            </trans-unit>
-            <trans-unit id="6490688569532630280" datatype="html">
-                <source>Send</source>
-                <target>发送</target>
-                <context-group purpose="location">
-                    <context context-type="sourcefile">src/app/frontend/about/about.component.html</context>
-                    <context context-type="linenumber">100</context>
-                </context-group>
-                <context-group purpose="location">
-                    <context context-type="sourcefile">src/app/frontend/user/message/message.component.html</context>
-                    <context context-type="linenumber">67</context>
-                </context-group>
-                <context-group purpose="location">
-                    <context context-type="sourcefile">src/app/modules/chat/chat.component.html</context>
-                    <context context-type="linenumber">185,186</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="3778349413354670258" datatype="html">
@@ -5078,7 +5110,7 @@
                 </context-group>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/modules/chat/chat.component.ts</context>
-                    <context context-type="linenumber">121</context>
+                    <context context-type="linenumber">130</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="1147358182484006761" datatype="html">
@@ -5413,12 +5445,36 @@
                     <context context-type="linenumber">30</context>
                 </context-group>
             </trans-unit>
+            <trans-unit id="1134053371924461613" datatype="html">
+                <source>Cookies are set by the Cookie Plugin to store the user&apos;s consent to the use of cookies; it does not store any personal data.</source>
+                <target>Cookie 由 Cookie 插件设置，用于存储用户对使用 Cookie 的同意；它不会存储任何个人数据。</target>
+                <context-group purpose="location">
+                    <context context-type="sourcefile">src/app/frontend/panels/cookie-bar/cookie-bar.component.ts</context>
+                    <context context-type="linenumber">36</context>
+                </context-group>
+            </trans-unit>
+            <trans-unit id="1792348486607020833" datatype="html">
+                <source>Webview Fingerprint</source>
+                <target>浏览器指纹</target>
+                <context-group purpose="location">
+                    <context context-type="sourcefile">src/app/frontend/panels/cookie-bar/cookie-bar.component.ts</context>
+                    <context context-type="linenumber">39</context>
+                </context-group>
+            </trans-unit>
+            <trans-unit id="4551448255835781148" datatype="html">
+                <source>Only collect non-identifiable information; Generate irreversible hashes; Do not access the device file system; For multi-device connection management.</source>
+                <target>仅收集无法识别身份的信息；生成不可逆的哈希值；不访问设备文件系统；用于多设备连接管理。</target>
+                <context-group purpose="location">
+                    <context context-type="sourcefile">src/app/frontend/panels/cookie-bar/cookie-bar.component.ts</context>
+                    <context context-type="linenumber">41</context>
+                </context-group>
+            </trans-unit>
             <trans-unit id="4855224718084434266" datatype="html">
                 <source>Functional</source>
                 <target>功能性</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/frontend/panels/cookie-bar/cookie-bar.component.ts</context>
-                    <context context-type="linenumber">41</context>
+                    <context context-type="linenumber">46</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="3660388785059568220" datatype="html">
@@ -5426,7 +5482,7 @@
                 <target>功能性 Cookie 有助于执行某些功能，例如在社交媒体平台上共享网站内容、收集反馈和其他第三方功能。</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/frontend/panels/cookie-bar/cookie-bar.component.ts</context>
-                    <context context-type="linenumber">42</context>
+                    <context context-type="linenumber">47</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="3779209015570815346" datatype="html">
@@ -5434,7 +5490,7 @@
                 <target>性能</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/frontend/panels/cookie-bar/cookie-bar.component.ts</context>
-                    <context context-type="linenumber">45</context>
+                    <context context-type="linenumber">50</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="2602117664774230197" datatype="html">
@@ -5442,7 +5498,7 @@
                 <target>性能 Cookie 用于了解和分析网站的主要性能指标，这有助于为访问者提供更好的用户体验。</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/frontend/panels/cookie-bar/cookie-bar.component.ts</context>
-                    <context context-type="linenumber">46</context>
+                    <context context-type="linenumber">51</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="7861389751355579174" datatype="html">
@@ -5450,7 +5506,7 @@
                 <target>分析学</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/frontend/panels/cookie-bar/cookie-bar.component.ts</context>
-                    <context context-type="linenumber">49</context>
+                    <context context-type="linenumber">54</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="3333235138954461931" datatype="html">
@@ -5458,7 +5514,7 @@
                 <target>分析 Cookie 用于了解访问者如何与网站互动。这些 Cookie 有助于提供有关访问者数量、跳出率、流量来源等指标的信息。</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/frontend/panels/cookie-bar/cookie-bar.component.ts</context>
-                    <context context-type="linenumber">50</context>
+                    <context context-type="linenumber">55</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="5507226073365912239" datatype="html">
@@ -5466,7 +5522,7 @@
                 <target>广告</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/frontend/panels/cookie-bar/cookie-bar.component.ts</context>
-                    <context context-type="linenumber">53</context>
+                    <context context-type="linenumber">58</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="7283605678693661725" datatype="html">
@@ -5474,7 +5530,7 @@
                 <target>广告 Cookie 用于为访问者提供相关的广告和营销活动。这些 Cookie 跨网站跟踪访问者并收集信息以提供定制广告。</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/frontend/panels/cookie-bar/cookie-bar.component.ts</context>
-                    <context context-type="linenumber">54</context>
+                    <context context-type="linenumber">59</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="7040288612202036661" datatype="html">
@@ -5482,7 +5538,7 @@
                 <target>其他</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/frontend/panels/cookie-bar/cookie-bar.component.ts</context>
-                    <context context-type="linenumber">57</context>
+                    <context context-type="linenumber">62</context>
                 </context-group>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/modules/navigation/report-dialog/report-dialog.component.ts</context>
@@ -5494,7 +5550,7 @@
                 <target>其他未分类的 Cookie 是那些正在分析但尚未分类的 Cookie。</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/frontend/panels/cookie-bar/cookie-bar.component.ts</context>
-                    <context context-type="linenumber">58</context>
+                    <context context-type="linenumber">63</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="6833167472218078881" datatype="html">
@@ -5731,14 +5787,6 @@
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/frontend/user/message/message.component.html</context>
                     <context context-type="linenumber">53,54</context>
-                </context-group>
-            </trans-unit>
-            <trans-unit id="6975526320879571837" datatype="html">
-                <source>Reply to this.</source>
-                <target>回复一下吧~</target>
-                <context-group purpose="location">
-                    <context context-type="sourcefile">src/app/frontend/user/message/message.component.html</context>
-                    <context context-type="linenumber">64</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="4649333787907802018" datatype="html">
@@ -9630,7 +9678,7 @@
                 <target>添加分组</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/modules/chat/chat.component.ts</context>
-                    <context context-type="linenumber">210</context>
+                    <context context-type="linenumber">319</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="361851681212256899" datatype="html">
@@ -9638,7 +9686,7 @@
                 <target>编辑备注</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/modules/chat/chat.component.ts</context>
-                    <context context-type="linenumber">215</context>
+                    <context context-type="linenumber">324</context>
                 </context-group>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/modules/chat/profile/profile-dialog.component.html</context>
@@ -9650,7 +9698,7 @@
                 <target>移至分组</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/modules/chat/chat.component.ts</context>
-                    <context context-type="linenumber">220</context>
+                    <context context-type="linenumber">329</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="4916034445624718726" datatype="html">
@@ -9658,7 +9706,7 @@
                 <target>查看资料</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/modules/chat/chat.component.ts</context>
-                    <context context-type="linenumber">225</context>
+                    <context context-type="linenumber">334</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="915292183180125881" datatype="html">
@@ -9666,7 +9714,7 @@
                 <target>录音失败</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/modules/chat/chat.component.ts</context>
-                    <context context-type="linenumber">328</context>
+                    <context context-type="linenumber">456</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="8435663454441740233" datatype="html">
@@ -13982,7 +14030,7 @@
                 <target>未知</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/theme/models/user.ts</context>
-                    <context context-type="linenumber">95</context>
+                    <context context-type="linenumber">96</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="8012344910054029733" datatype="html">
@@ -13990,7 +14038,7 @@
                 <target>男</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/theme/models/user.ts</context>
-                    <context context-type="linenumber">96</context>
+                    <context context-type="linenumber">97</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="5667840900782067941" datatype="html">
@@ -13998,7 +14046,7 @@
                 <target>女</target>
                 <context-group purpose="location">
                     <context context-type="sourcefile">src/app/theme/models/user.ts</context>
-                    <context context-type="linenumber">97</context>
+                    <context context-type="linenumber">98</context>
                 </context-group>
             </trans-unit>
             <trans-unit id="1043155540820995883" datatype="html">
